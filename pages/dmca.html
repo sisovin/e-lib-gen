@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DMCA Policy - E-Library & AI PDF Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* DMCA Hero */
+        .dmca-hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+        }
+
+        .dmca-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .dmca-hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .last-updated {
+            background: white;
+            display: inline-block;
+            padding: 10px 20px;
+            borderRadius: 30px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* DMCA Layout */
+        .dmca-layout {
+            display: flex;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        /* Table of Contents */
+        .dmca-toc {
+            width: 300px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 100px;
+            align-self: flex-start;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+
+        .toc-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .toc-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toc-title i {
+            color: var(--primary);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .toc-item.active {
+            border-left-color: var(--primary);
+        }
+
+        .toc-item a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .toc-item.active a,
+        .toc-item a:hover {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .dmca-content {
+            flex: 1;
+        }
+
+        .dmca-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .section-intro {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* DMCA Content */
+        .dmca-point {
+            margin-bottom: 25px;
+        }
+
+        .point-title {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .point-title i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .point-content {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .point-content p {
+            margin-bottom: 15px;
+        }
+
+        .highlight-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+
+        .highlight-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        /* List Styles */
+        .dmca-list {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .dmca-list li {
+            margin-bottom: 10px;
+            color: var(--gray);
+        }
+
+        /* Notice Section */
+        .notice-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .notice-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .notice-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .notice-category {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+        }
+
+        .notice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .notice-category-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notice-category-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .notice-requirements {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .notice-action {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--primary);
+            color: white;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .notice-action:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Counter Notice Section */
+        .counter-notice-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .counter-notice-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .counter-notice-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .contact-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-method h4 {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .contact-method p {
+            color: var(--gray);
+        }
+
+        .contact-method a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .contact-method a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dmca-layout {
+                flex-direction: column;
+            }
+
+            .dmca-toc {
+                width: 100%;
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .dmca-section,
+            .notice-section,
+            .counter-notice-section,
+            .contact-section {
+                padding: 25px;
+            }
+
+            .contact-methods {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .dmca-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .notice-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="/e-lib-gen/" class="logo">
+                <i class="fas fa-book-open"></i>
+                E-LibGen
+            </a>
+            
+            <nav class="nav-links">
+                <a href="/e-lib-gen/">Home</a>
+                <a href="/e-lib-gen/pages/library.html">Library</a>
+                <a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a>
+                <a href="/e-lib-gen/pages/publishers.html">Publishers</a>
+                <a href="/e-lib-gen/pages/about.html">About</a>
+                <a href="/e-lib-gen/pages/contact.html">Contact</a>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="/e-lib-gen/pages/signin.html" class="btn btn-outline">Sign In</a>
+                <a href="/e-lib-gen/pages/signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- DMCA Hero -->
+    <section class="dmca-hero">
+        <div class="container">
+            <h1>DMCA Policy</h1>
+            <p>E-LibGen's approach to copyright infringement claims and our compliance with the Digital Millennium Copyright Act.</p>
+            <div class="last-updated">
+                <i class="fas fa-history"></i>
+                Last updated: October 15, 2023
+            </div>
+        </div>
+    </section>
+
+    <!-- DMCA Layout -->
+    <div class="container dmca-layout">
+        <!-- Table of Contents -->
+        <div class="dmca-toc">
+            <div class="toc-card">
+                <h3 class="toc-title"><i class="fas fa-list"></i> Contents</h3>
+                <ul class="toc-list">
+                    <li class="toc-item active"><a href="#introduction">1. Introduction</a></li>
+                    <li class="toc-item"><a href="#policy">2. DMCA Policy</a></li>
+                    <li class="toc-item"><a href="#infringement-notice">3. Reporting Infringement</a></li>
+                    <li class="toc-item"><a href="#counter-notice">4. Counter-Notice</a></li>
+                    <li class="toc-item"><a href="#repeat-infringers">5. Repeat Infringers</a></li>
+                    <li class="toc-item"><a href="#disclaimer">6. Disclaimer</a></li>
+                    <li class="toc-item"><a href="#modifications">7. Policy Modifications</a></li>
+                    <li class="toc-item"><a href="#contact">8. Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="dmca-content">
+            <!-- Introduction Section -->
+            <section id="introduction" class="dmca-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-info-circle"></i> 1. Introduction</h2>
+                    <p class="section-intro">Overview of our commitment to copyright protection and DMCA compliance.</p>
+                </div>
+
+                <div class="dmca-point">
+                    <p class="point-content">
+                        E-LibGen respects the intellectual property rights of others and expects its users to do the same.
+                        In accordance with the Digital Millennium Copyright Act of 1998 ("DMCA"), the text of which may
+                        be found on the U.S. Copyright Office website at <a href="http://www.copyright.gov/legislation/dmca.pdf" target="_blank">http://www.copyright.gov/legislation/dmca.pdf</a>,
+                        E-LibGen will respond expeditiously to claims of copyright infringement committed using the
+                        E-LibGen service that are reported to E-LibGen's Designated Copyright Agent.
+                    </p>
+                    <p class="point-content">
+                        This policy outlines the process for submitting copyright infringement notifications to us,
+                        how we handle such claims, and the procedure for submitting a counter-notification if you believe
+                        your content was mistakenly removed.
+                    </p>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-lightbulb"></i> Important</div>
+                        <p>If you are a copyright owner, or authorized to act on behalf of one, please report alleged
+                        copyright infringements taking place on or through our website by completing the following
+                        DMCA notice and delivering it to our Designated Copyright Agent.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Policy Section -->
+            <section id="policy" class="dmca-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-gavel"></i> 2. DMCA Policy</h2>
+                    <p class="section-intro">Our approach to handling copyright infringement claims.</p>
+                </div>
+
+                <div class="dmca-point">
+                    <p class="point-content">
+                        It is our policy to respond to clear notices of alleged copyright infringement that comply
+                        with the Digital Millennium Copyright Act. In addition, we will promptly terminate without
+                        notice the accounts of those determined by us to be "repeat infringers".
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-ban"></i> Termination of User Accounts</h3>
+                    <p class="point-content">
+                        E-LibGen will, in appropriate circumstances, terminate the accounts of users who infringe
+                        the intellectual property rights of others. If you believe that your work has been copied
+                        in a way that constitutes copyright infringement, please provide our Copyright Agent the
+                        information specified below.
+                    </p>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-exclamation-triangle"></i> Warning</div>
+                        <p>Please note that under 17 U.S.C. § 512(f), any person who knowingly materially misrepresents
+                        that material or activity is infringing may be subject to liability. Be sure to consider whether
+                        fair use, fair dealing, or a similar exception to copyright applies before you submit a claim.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Infringement Notice Section -->
+            <section id="infringement-notice" class="notice-section">
+                <h2 class="notice-title">Reporting Copyright Infringement</h2>
+                <p class="notice-description">How to submit a DMCA takedown notice to E-LibGen.</p>
+
+                <div class="notice-category">
+                    <div class="notice-header">
+                        <div class="notice-category-title">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>DMCA Takedown Notice</span>
+                        </div>
+                    </div>
+                    <p class="notice-category-description">
+                        If you are a copyright owner or an agent thereof and believe that any content on our website
+                        infringes upon your copyrights, you may submit a notification pursuant to the Digital Millennium
+                        Copyright Act ("DMCA") by providing our Copyright Agent with the following information in writing:
+                    </p>
+                    <div class="notice-requirements">
+                        <ol class="dmca-list">
+                            <li>A physical or electronic signature of a person authorized to act on behalf of the owner of an exclusive right that is allegedly infringed.</li>
+                            <li>Identification of the copyrighted work claimed to have been infringed, or, if multiple copyrighted works are covered by a single notification, a representative list of such works.</li>
+                            <li>Identification of the material that is claimed to be infringing or to be the subject of infringing activity and that is to be removed or access to which is to be disabled, and information reasonably sufficient to permit us to locate the material.</li>
+                            <li>Information reasonably sufficient to permit us to contact you, such as an address, telephone number, and, if available, an email address.</li>
+                            <li>A statement that you have a good faith belief that use of the material in the manner complained of is not authorized by the copyright owner, its agent, or the law.</li>
+                            <li>A statement that the information in the notification is accurate, and under penalty of perjury, that you are authorized to act on behalf of the owner of an exclusive right that is allegedly infringed.</li>
+                        </ol>
+                    </div>
+                    <a href="#contact" class="notice-action">Submit Notice</a>
+                </div>
+
+                <div class="highlight-box">
+                    <div class="highlight-title"><i class="fas fa-paper-plane"></i> Submission Method</div>
+                    <p>DMCA notices must be sent to our designated Copyright Agent via email or postal mail at the
+                    contact information provided in the Contact Us section. Email is strongly recommended for
+                    fastest processing.</p>
+                </div>
+            </section>
+
+            <!-- Counter Notice Section -->
+            <section id="counter-notice" class="counter-notice-section">
+                <h2 class="counter-notice-title">Counter-Notification Process</h2>
+                <p class="counter-notice-description">What to do if your content was mistakenly removed.</p>
+
+                <div class="dmca-point">
+                    <p class="point-content">
+                        If you believe that your content that was removed (or to which access was disabled) is not
+                        infringing, or that you have the authorization from the copyright owner, the copyright owner's
+                        agent, or pursuant to the law, to post and use the material in your content, you may send
+                        a counter-notice containing the following information to our Copyright Agent:
+                    </p>
+
+                    <ol class="dmca-list">
+                        <li>Your physical or electronic signature.</li>
+                        <li>Identification of the content that has been removed or to which access has been disabled and the location at which the content appeared before it was removed or disabled.</li>
+                        <li>A statement under penalty of perjury that you have a good faith belief that the content was removed or disabled as a result of mistake or a misidentification of the content.</li>
+                        <li>Your name, address, telephone number, and email address, and a statement that you consent to the jurisdiction of the federal court in your district, or if outside the United States, for any judicial district in which E-LibGen may be found, and that you will accept service of process from the person who provided notification of the alleged infringement.</li>
+                    </ol>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-balance-scale"></i> Legal Process</div>
+                        <p>If a counter-notice is received by the Copyright Agent, E-LibGen may send a copy of the
+                        counter-notice to the original complaining party informing that person that it may replace
+                        the removed content or cease disabling it in 10 business days. Unless the copyright owner
+                        files an action seeking a court order against the content provider, member, or user, the
+                        removed content may be replaced, or access to it restored, in 10 to 14 business days or more
+                        after receipt of the counter-notice, at our sole discretion.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Repeat Infringers Section -->
+            <section id="repeat-infringers" class="dmca-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-user-times"></i> 5. Repeat Infringers</h2>
+                    <p class="section-intro">Our policy regarding users who repeatedly infringe copyright.</p>
+                </div>
+
+                <div class="dmca-point">
+                    <p class="point-content">
+                        In accordance with the DMCA and other applicable law, E-LibGen has adopted a policy of
+                        terminating, in appropriate circumstances and at E-LibGen's sole discretion, the accounts
+                        of users who are deemed to be repeat infringers. E-LibGen may also at its sole discretion
+                        limit access to the service and/or terminate the accounts of any users who infringe any
+                        intellectual property rights of others, whether or not there is any repeat infringement.
+                    </p>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-exclamation-circle"></i> Account Termination</div>
+                        <p>We consider multiple factors when determining whether a user is a repeat infringer,
+                        including the number of valid DMCA notices received, the nature of the infringements,
+                        and the user's response to previous notices.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Disclaimer Section -->
+            <section id="disclaimer" class="dmca-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> 6. Disclaimer</h2>
+                    <p class="section-intro">Important information about our role as a service provider.</p>
+                </div>
+
+                <div class="dmca-point">
+                    <p class="point-content">
+                        E-LibGen is a service provider that hosts user-generated content. We do not monitor all content
+                        uploaded to our platform, and we are not responsible for the content that users upload.
+                    </p>
+                    <p class="point-content">
+                        The information provided on this page is for informational purposes only and does not constitute
+                        legal advice. If you are unsure whether material infringes your copyright, or if you are unsure
+                        about your rights and obligations, you should consult with a legal professional.
+                    </p>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-balance-scale"></i> No Legal Relationship</div>
+                        <p>Submitting a DMCA notice or counter-notice does not create an attorney-client relationship
+                        with E-LibGen or any of our employees. We strongly recommend consulting with a qualified
+                        attorney before taking any action based on the information provided on this page.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modifications Section -->
+            <section id="modifications" class="dmca-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-sync-alt"></i> 7. Policy Modifications</h2>
+                    <p class="section-intro">How and when we update our DMCA policy.</p>
+                </div>
+
+                <div class="dmca-point">
+                    <p class="point-content">
+                        E-LibGen reserves the right to modify the contents of this page and its DMCA policy at any time
+                        for any reason. You are encouraged to check this page frequently for any changes.
+                    </p>
+                    <p class="point-content">
+                        Your continued use of our website following the posting of changes to this policy will be
+                        deemed your acceptance of those changes. We will update the "Last Updated" date at the top
+                        of this policy when we make changes.
+                    </p>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-history"></i> Policy History</div>
+                        <p>This policy was last updated on October 15, 2023. The previous update was on March 22, 2023.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="contact-section">
+                <h2 class="contact-title">Contact Our Copyright Agent</h2>
+                <p class="contact-description">Please use the following contact information to submit DMCA notices or counter-notices.</p>
+
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email</h4>
+                        <p><a href="mailto:copyright@elibgen.com">copyright@elibgen.com</a></p>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>Phone</h4>
+                        <p><a href="tel:+15551234567">+1 (555) 123-4567</a></p>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-mail-bulk"></i>
+                        </div>
+                        <h4>Postal Address</h4>
+                        <p>E-LibGen Inc.<br>Attn: Copyright Agent<br>123 Copyright Lane<br>San Francisco, CA 94105</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <div class="highlight-title"><i class="fas fa-info-circle"></i> Notice</div>
+                    <p>For fastest processing, we strongly recommend sending DMCA notices via email. Postal mail
+                    may result in significant delays in processing your request. Please include "DMCA Notice"
+                    in the subject line of your email.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>E-LibGen</h3>
+                    <p>The ultimate full-stack e-library with AI PDF generation capabilities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/">Home</a></li>
+                        <li><a href="/e-lib-gen/pages/library.html">Library</a></li>
+                        <li><a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a></li>
+                        <li><a href="/e-lib-gen/pages/publishers.html">Publishers</a></li>
+                        <li><a href="/e-lib-gen/pages/about.html">About Us</a></li>
+                        <li><a href="/e-lib-gen/pages/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/help.html">Help Center</a></li>
+                        <li><a href="/e-lib-gen/pages/api.html">API Documentation</a></li>
+                        <li><a href="/e-lib-gen/pages/community.html">Community Forum</a></li>
+                        <li><a href="/e-lib-gen/pages/blog.html">Blog</a></li>
+                        <li><a href="/e-lib-gen/pages/tutorials.html">Tutorials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/privacy.html">Privacy Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/terms.html">Terms of Service</a></li>
+                        <li><a href="/e-lib-gen/pages/copyright.html">Copyright</a></li>
+                        <li><a href="/e-lib-gen/pages/cookies.html">Cookies Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/gdpr.html">GDPR Compliance</a></li>
+                        <li><a href="/e-lib-gen/pages/dmca.html">DMCA Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 E-LibGen. Built with Next.js, TypeScript, and Tailwind CSS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Table of Contents highlighting
+            const sections = document.querySelectorAll('.dmca-section, .notice-section, .counter-notice-section');
+            const tocItems = document.querySelectorAll('.toc-item');
+            const headerHeight = document.querySelector('header').offsetHeight;
+
+            function highlightToc() {
+                let currentSection = '';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+
+                    if (window.pageYOffset >= (sectionTop - headerHeight - 50)) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                tocItems.forEach(item => {
+                    item.classList.remove('active');
+                    const link = item.querySelector('a');
+                    if (link.getAttribute('href').substring(1) === currentSection) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - headerHeight - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Highlight TOC on scroll
+            window.addEventListener('scroll', highlightToc);
+            highlightToc();
+        });
+    </script>
+</body>
+
+</html>

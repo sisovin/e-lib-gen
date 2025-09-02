@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publishers - E-Library & AI PDF Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Publishers Hero */
+        .publishers-hero {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+        }
+        
+        .publishers-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .publishers-hero p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Publishers Filter */
+        .publishers-filter {
+            padding: 30px 0;
+            background: white;
+        }
+        
+        .filter-container {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .search-bar {
+            flex: 1;
+            position: relative;
+        }
+        
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .filter-btn {
+            padding: 15px 20px;
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        /* Publishers Grid */
+        .publishers-grid {
+            padding: 40px 0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+        }
+        
+        .view-options {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .view-option {
+            padding: 10px 15px;
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .view-option.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .view-option:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .publishers-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .publisher-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .publisher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .publisher-header {
+            padding: 25px 25px 15px;
+            text-align: center;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        
+        .publisher-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .publisher-name {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .publisher-specialty {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .publisher-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .publisher-content {
+            padding: 20px;
+        }
+        
+        .publisher-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .publisher-books {
+            margin-bottom: 20px;
+        }
+        
+        .books-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .book-covers {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .book-cover {
+            width: 40px;
+            height: 50px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+        
+        .publisher-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .publisher-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .btn-view {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-view:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-follow {
+            background: transparent;
+            border: 1px solid var(--light-gray);
+            color: var(--gray);
+        }
+        
+        .btn-follow:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        /* Featured Publishers */
+        .featured-publishers {
+            padding: 40px 0;
+            background: #f1f5f9;
+        }
+        
+        .featured-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        
+        .featured-publisher {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+        }
+        
+        .featured-image {
+            width: 40%;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 2rem;
+        }
+        
+        .featured-content {
+            width: 60%;
+            padding: 25px;
+        }
+        
+        .featured-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .featured-specialty {
+            color: var(--primary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .featured-description {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .featured-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        /* Become Publisher */
+        .become-publisher {
+            padding: 60px 0;
+            background: white;
+            text-align: center;
+        }
+        
+        .become-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .become-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .become-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .benefit-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .benefit-content h4 {
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        .benefit-content p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .publishers-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .featured-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .publishers-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .view-options {
+                align-self: center;
+            }
+            
+            .featured-publisher {
+                flex-direction: column;
+            }
+            
+            .featured-image, .featured-content {
+                width: 100%;
+            }
+            
+            .featured-image {
+                height: 150px;
+            }
+            
+            .benefits-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .publisher-stats {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="/e-lib-gen/" class="logo">
+                <i class="fas fa-book-open"></i>
+                E-LibGen
+            </a>
+            
+            <nav class="nav-links">
+                <a href="/e-lib-gen/">Home</a>
+                <a href="/e-lib-gen/pages/library.html">Library</a>
+                <a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a>
+                <a href="/e-lib-gen/pages/publishers.html" class="active">Publishers</a>
+                <a href="/e-lib-gen/pages/about.html">About</a>
+                <a href="/e-lib-gen/pages/contact.html">Contact</a>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="/e-lib-gen/pages/signin.html" class="btn btn-outline">Sign In</a>
+                <a href="/e-lib-gen/pages/signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Publishers Hero -->
+    <section class="publishers-hero">
+        <div class="container">
+            <h1>Discover Publishers</h1>
+            <p>Explore our network of publishers, authors, and content creators. Find your favorite publishers and discover new ones.</p>
+        </div>
+    </section>
+
+    <!-- Publishers Filter -->
+    <section class="publishers-filter">
+        <div class="container">
+            <div class="filter-container">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search publishers...">
+                </div>
+                
+                <button class="filter-btn">
+                    <i class="fas fa-filter"></i>
+                    Filters
+                </button>
+                
+                <div class="view-options">
+                    <button class="view-option active">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-option">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publishers Grid -->
+    <section class="publishers-grid">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-users"></i>
+                    All Publishers
+                </h2>
+                <div class="view-options">
+                    <button class="view-option active">All</button>
+                    <button class="view-option">Popular</button>
+                    <button class="view-option">New</button>
+                </div>
+            </div>
+            
+            <div class="publishers-container">
+                <!-- Publisher 1 -->
+                <div class="publisher-card">
+                    <div class="publisher-header">
+                        <div class="publisher-avatar">TP</div>
+                        <h3 class="publisher-name">TechPress</h3>
+                        <p class="publisher-specialty">Technology & Programming</p>
+                        <div class="publisher-stats">
+                            <div class="stat">
+                                <div class="stat-value">42</div>
+                                <div class="stat-label">Books</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">1.2K</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="publisher-content">
+                        <p class="publisher-description">Leading publisher of technology books and programming guides. Focused on providing high-quality educational content for developers.</p>
+                        
+                        <div class="publisher-books">
+                            <h4 class="books-title">Popular Books</h4>
+                            <div class="book-covers">
+                                <div class="book-cover">JS</div>
+                                <div class="book-cover">Py</div>
+                                <div class="book-cover">ML</div>
+                                <div class="book-cover">+5</div>
+                            </div>
+                        </div>
+                        
+                        <div class="publisher-actions">
+                            <a href="#" class="publisher-btn btn-view">View Profile</a>
+                            <a href="#" class="publisher-btn btn-follow">Follow</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Publisher 2 -->
+                <div class="publisher-card">
+                    <div class="publisher-header">
+                        <div class="publisher-avatar">SP</div>
+                        <h3 class="publisher-name">Science Publications</h3>
+                        <p class="publisher-specialty">Scientific Research</p>
+                        <div class="publisher-stats">
+                            <div class="stat">
+                                <div class="stat-value">28</div>
+                                <div class="stat-label">Books</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">856</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="publisher-content">
+                        <p class="publisher-description">Dedicated to publishing cutting-edge scientific research and making it accessible to students, researchers, and enthusiasts.</p>
+                        
+                        <div class="publisher-books">
+                            <h4 class="books-title">Popular Books</h4>
+                            <div class="book-covers">
+                                <div class="book-cover">Bio</div>
+                                <div class="book-cover">Phy</div>
+                                <div class="book-cover">Chem</div>
+                                <div class="book-cover">+3</div>
+                            </div>
+                        </div>
+                        
+                        <div class="publisher-actions">
+                            <a href="#" class="publisher-btn btn-view">View Profile</a>
+                            <a href="#" class="publisher-btn btn-follow">Follow</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Publisher 3 -->
+                <div class="publisher-card">
+                    <div class="publisher-header">
+                        <div class="publisher-avatar">EB</div>
+                        <h3 class="publisher-name">EduBooks</h3>
+                        <p class="publisher-specialty">Educational Content</p>
+                        <div class="publisher-stats">
+                            <div class="stat">
+                                <div class="stat-value">35</div>
+                                <div class="stat-label">Books</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">1.5K</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="publisher-content">
+                        <p class="publisher-description">Creating comprehensive educational materials for students and teachers across various subjects and academic levels.</p>
+                        
+                        <div class="publisher-books">
+                            <h4 class="books-title">Popular Books</h4>
+                            <div class="book-covers">
+                                <div class="book-cover">Math</div>
+                                <div class="book-cover">Hist</div>
+                                <div class="book-cover">Geo</div>
+                                <div class="book-cover">+4</div>
+                            </div>
+                        </div>
+                        
+                        <div class="publisher-actions">
+                            <a href="#" class="publisher-btn btn-view">View Profile</a>
+                            <a href="#" class="publisher-btn btn-follow">Follow</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Publisher 4 -->
+                <div class="publisher-card">
+                    <div class="publisher-header">
+                        <div class="publisher-avatar">CW</div>
+                        <h3 class="publisher-name">CodeWorks</h3>
+                        <p class="publisher-specialty">Coding & Development</p>
+                        <div class="publisher-stats">
+                            <div class="stat">
+                                <div class="stat-value">31</div>
+                                <div class="stat-label">Books</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">2.3K</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="publisher-content">
+                        <p class="publisher-description">Focused on practical coding books, tutorials, and resources for developers of all skill levels. From beginner to advanced topics.</p>
+                        
+                        <div class="publisher-books">
+                            <h4 class="books-title">Popular Books</h4>
+                            <div class="book-covers">
+                                <div class="book-cover">Web</div>
+                                <div class="book-cover">App</div>
+                                <div class="book-cover">DB</div>
+                                <div class="book-cover">+6</div>
+                            </div>
+                        </div>
+                        
+                        <div class="publisher-actions">
+                            <a href="#" class="publisher-btn btn-view">View Profile</a>
+                            <a href="#" class="publisher-btn btn-follow">Follow</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Publisher 5 -->
+                <div class="publisher-card">
+                    <div class="publisher-header">
+                        <div class="publisher-avatar">LH</div>
+                        <h3 class="publisher-name">Literature House</h3>
+                        <p class="publisher-specialty">Fiction & Literature</p>
+                        <div class="publisher-stats">
+                            <div class="stat">
+                                <div class="stat-value">27</div>
+                                <div class="stat-label">Books</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">1.8K</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="publisher-content">
+                        <p class="publisher-description">Bringing captivating fiction and literary works to readers worldwide. Discover new authors and timeless classics.</p>
+                        
+                        <div class="publisher-books">
+                            <h4 class="books-title">Popular Books</h4>
+                            <div class="book-covers">
+                                <div class="book-cover">Fic</div>
+                                <div class="book-cover">Lit</div>
+                                <div class="book-cover">Cls</div>
+                                <div class="book-cover">+5</div>
+                            </div>
+                        </div>
+                        
+                        <div class="publisher-actions">
+                            <a href="#" class="publisher-btn btn-view">View Profile</a>
+                            <a href="#" class="publisher-btn btn-follow">Follow</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Publisher 6 -->
+                <div class="publisher-card">
+                    <div class="publisher-header">
+                        <div class="publisher-avatar">BB</div>
+                        <h3 class="publisher-name">Business Books</h3>
+                        <p class="publisher-specialty">Business & Finance</p>
+                        <div class="publisher-stats">
+                            <div class="stat">
+                                <div class="stat-value">19</div>
+                                <div class="stat-label">Books</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">924</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="publisher-content">
+                        <p class="publisher-description">Providing insights into business strategies, finance, entrepreneurship, and leadership for professionals and aspiring business minds.</p>
+                        
+                        <div class="publisher-books">
+                            <h4 class="books-title">Popular Books</h4>
+                            <div class="book-covers">
+                                <div class="book-cover">Bus</div>
+                                <div class="book-cover">Fin</div>
+                                <div class="book-cover">Lead</div>
+                                <div class="book-cover">+2</div>
+                            </div>
+                        </div>
+                        
+                        <div class="publisher-actions">
+                            <a href="#" class="publisher-btn btn-view">View Profile</a>
+                            <a href="#" class="publisher-btn btn-follow">Follow</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Publishers -->
+    <section class="featured-publishers">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i>
+                    Featured Publishers
+                </h2>
+            </div>
+            
+            <div class="featured-container">
+                <!-- Featured Publisher 1 -->
+                <div class="featured-publisher">
+                    <div class="featured-image">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="featured-content">
+                        <h3 class="featured-name">TechPress</h3>
+                        <p class="featured-specialty">Technology & Programming</p>
+                        <p class="featured-description">Leading publisher of technology books and programming guides. Focused on providing high-quality educational content for developers of all skill levels.</p>
+                        <div class="featured-stats">
+                            <div class="stat">
+                                <div class="stat-value">42</div>
+                                <div class="stat-label">Books</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">1.2K</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">2018</div>
+                                <div class="stat-label">Since</div>
+                            </div>
+                        </div>
+                        <div class="publisher-actions">
+                            <a href="#" class="publisher-btn btn-view">View Profile</a>
+                            <a href="#" class="publisher-btn btn-follow">Follow</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Featured Publisher 2 -->
+                <div class="featured-publisher">
+                    <div class="featured-image">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="featured-content">
+                        <h3 class="featured-name">Science Publications</h3>
+                        <p class="featured-specialty">Scientific Research</p>
+                        <p class="featured-description">Dedicated to publishing cutting-edge scientific research and making it accessible to students, researchers, and enthusiasts across various scientific disciplines.</p>
+                        <div class="featured-stats">
+                            <div class="stat">
+                                <div class="stat-value">28</div>
+                                <div class="stat-label">Books</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">856</div>
+                                <div class="stat-label">Followers</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">2016</div>
+                                <div class="stat-label">Since</div>
+                            </div>
+                        </div>
+                        <div class="publisher-actions">
+                            <a href="#" class="publisher-btn btn-view">View Profile</a>
+                            <a href="#" class="publisher-btn btn-follow">Follow</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Become Publisher -->
+    <section class="become-publisher">
+        <div class="container">
+            <div class="become-content">
+                <h2 class="become-title">Become a Publisher</h2>
+                <p class="become-description">Join our platform to share your knowledge, reach a global audience, and monetize your content.</p>
+                
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h4>Global Reach</h4>
+                            <p>Access readers from around the world</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h4>Analytics</h4>
+                            <p>Track your content performance</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h4>Monetization</h4>
+                            <p>Earn from your published content</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="benefit-content">
+                            <h4>Powerful Tools</h4>
+                            <p>AI-assisted content creation and publishing</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="#" class="btn btn-primary">Apply to Become a Publisher</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>E-LibGen</h3>
+                    <p>The ultimate full-stack e-library with AI PDF generation capabilities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/">Home</a></li>
+                        <li><a href="/e-lib-gen/pages/library.html">Library</a></li>
+                        <li><a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a></li>
+                        <li><a href="/e-lib-gen/pages/publishers.html">Publishers</a></li>
+                        <li><a href="/e-lib-gen/pages/about.html">About Us</a></li>
+                        <li><a href="/e-lib-gen/pages/contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/help.html">Help Center</a></li>
+                        <li><a href="/e-lib-gen/pages/api.html">API Documentation</a></li>
+                        <li><a href="/e-lib-gen/pages/community.html">Community Forum</a></li>
+                        <li><a href="/e-lib-gen/pages/blog.html">Blog</a></li>
+                        <li><a href="/e-lib-gen/pages/tutorials.html">Tutorials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/privacy.html">Privacy Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/terms.html">Terms of Service</a></li>
+                        <li><a href="/e-lib-gen/pages/copyright.html">Copyright</a></li>
+                        <li><a href="/e-lib-gen/pages/cookies.html">Cookies Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/gdpr.html">GDPR Compliance</a></li>
+                        <li><a href="/e-lib-gen/pages/dmca.html">DMCA Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 E-LibGen. Built with Next.js, TypeScript, and Tailwind CSS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Follow buttons functionality
+            const followButtons = document.querySelectorAll('.btn-follow');
+            
+            followButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const publisherName = this.closest('.publisher-card').querySelector('.publisher-name').textContent;
+                    
+                    if (this.textContent === 'Follow') {
+                        this.textContent = 'Following';
+                        this.style.background = var(--accent);
+                        this.style.color = 'white';
+                        this.style.borderColor = var(--accent);
+                        alert(`You are now following ${publisherName}`);
+                    } else {
+                        this.textContent = 'Follow';
+                        this.style.background = 'transparent';
+                        this.style.color = var(--gray);
+                        this.style.borderColor = var(--light-gray);
+                        alert(`You have unfollowed ${publisherName}`);
+                    }
+                });
+            });
+            
+            // View options functionality
+            const viewOptions = document.querySelectorAll('.view-option');
+            
+            viewOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options in the same container
+                    const parent = this.closest('.view-options');
+                    parent.querySelectorAll('.view-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // In a real application, this would filter the publishers
+                    alert(`View changed to: ${this.textContent}`);
+                });
+            });
+            
+            // Search functionality
+            const searchInput = document.querySelector('.search-bar input');
+            
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    alert(`Searching for: "${this.value}"`);
+                    this.value = '';
+                }
+            });
+            
+            // Apply to become a publisher
+            const applyButton = document.querySelector('.become-publisher .btn-primary');
+            
+            applyButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Redirecting to publisher application form...');
+            });
+        });
+    </script>
+</body>
+</html>

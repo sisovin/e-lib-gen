@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GDPR Compliance - E-Library & AI PDF Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* GDPR Hero */
+        .gdpr-hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+        }
+
+        .gdpr-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .gdpr-hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .last-updated {
+            background: white;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* GDPR Layout */
+        .gdpr-layout {
+            display: flex;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        /* Table of Contents */
+        .gdpr-toc {
+            width: 300px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 100px;
+            align-self: flex-start;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+
+        .toc-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .toc-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toc-title i {
+            color: var(--primary);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .toc-item.active {
+            border-left-color: var(--primary);
+        }
+
+        .toc-item a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .toc-item.active a,
+        .toc-item a:hover {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .gdpr-content {
+            flex: 1;
+        }
+
+        .gdpr-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .section-intro {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* GDPR Content */
+        .gdpr-point {
+            margin-bottom: 25px;
+        }
+
+        .point-title {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .point-title i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .point-content {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .point-content p {
+            margin-bottom: 15px;
+        }
+
+        .highlight-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+
+        .highlight-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        /* List Styles */
+        .gdpr-list {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .gdpr-list li {
+            margin-bottom: 10px;
+            color: var(--gray);
+        }
+
+        /* Table Styles */
+        .gdpr-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .gdpr-table th {
+            background: #f8fafc;
+            text-align: left;
+            padding: 12px 15px;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .gdpr-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+            color: var(--gray);
+        }
+
+        .gdpr-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Rights Section */
+        .rights-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .rights-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .rights-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .right-category {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+        }
+
+        .right-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .right-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .right-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .right-exercise {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .right-action {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--primary);
+            color: white;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .right-action:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .contact-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-method h4 {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .contact-method p {
+            color: var(--gray);
+        }
+
+        .contact-method a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .contact-method a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .gdpr-layout {
+                flex-direction: column;
+            }
+
+            .gdpr-toc {
+                width: 100%;
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gdpr-section,
+            .rights-section,
+            .contact-section {
+                padding: 25px;
+            }
+
+            .contact-methods {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .gdpr-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .gdpr-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .right-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="/e-lib-gen/" class="logo">
+                <i class="fas fa-book-open"></i>
+                E-LibGen
+            </a>
+            
+            <nav class="nav-links">
+                <a href="/e-lib-gen/">Home</a>
+                <a href="/e-lib-gen/pages/library.html">Library</a>
+                <a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a>
+                <a href="/e-lib-gen/pages/publishers.html">Publishers</a>
+                <a href="/e-lib-gen/pages/about.html">About</a>
+                <a href="/e-lib-gen/pages/contact.html">Contact</a>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="/e-lib-gen/pages/signin.html" class="btn btn-outline">Sign In</a>
+                <a href="/e-lib-gen/pages/signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- GDPR Hero -->
+    <section class="gdpr-hero">
+        <div class="container">
+            <h1>GDPR Compliance</h1>
+            <p>Learn how E-LibGen complies with the General Data Protection Regulation (GDPR) to protect your personal data.</p>
+            <div class="last-updated">
+                <i class="fas fa-history"></i>
+                Last updated: October 15, 2023
+            </div>
+        </div>
+    </section>
+
+    <!-- GDPR Layout -->
+    <div class="container gdpr-layout">
+        <!-- Table of Contents -->
+        <div class="gdpr-toc">
+            <div class="toc-card">
+                <h3 class="toc-title"><i class="fas fa-list"></i> Contents</h3>
+                <ul class="toc-list">
+                    <li class="toc-item active"><a href="#introduction">1. Introduction</a></li>
+                    <li class="toc-item"><a href="#principles">2. Data Protection Principles</a></li>
+                    <li class="toc-item"><a href="#data-collection">3. Data We Collect</a></li>
+                    <li class="toc-item"><a href="#data-use">4. How We Use Your Data</a></li>
+                    <li class="toc-item"><a href="#data-sharing">5. Data Sharing & Disclosure</a></li>
+                    <li class="toc-item"><a href="#data-security">6. Data Security</a></li>
+                    <li class="toc-item"><a href="#rights">7. Your Rights</a></li>
+                    <li class="toc-item"><a href="#dpo">8. Data Protection Officer</a></li>
+                    <li class="toc-item"><a href="#breach">9. Data Breach Procedures</a></li>
+                    <li class="toc-item"><a href="#contact">10. Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="gdpr-content">
+            <!-- Introduction Section -->
+            <section id="introduction" class="gdpr-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-info-circle"></i> 1. Introduction</h2>
+                    <p class="section-intro">Overview of our commitment to GDPR compliance and data protection.</p>
+                </div>
+
+                <div class="gdpr-point">
+                    <p class="point-content">
+                        At E-LibGen, we are fully committed to complying with the General Data Protection Regulation (GDPR),
+                        which came into effect on May 25, 2018. The GDPR is a comprehensive data protection law that applies
+                        to companies processing the personal data of individuals in the European Union.
+                    </p>
+                    <p class="point-content">
+                        This page outlines our approach to GDPR compliance, the measures we've implemented to protect your data,
+                        and your rights as a data subject under the regulation.
+                    </p>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-lightbulb"></i> Our Commitment</div>
+                        <p>We treat your personal data with the utmost care and implement appropriate technical and organizational
+                        measures to protect it throughout our processing activities.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Principles Section -->
+            <section id="principles" class="gdpr-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-balance-scale"></i> 2. Data Protection Principles</h2>
+                    <p class="section-intro">The core principles that guide our data processing activities.</p>
+                </div>
+
+                <div class="gdpr-point">
+                    <p class="point-content">
+                        We adhere to the following data protection principles when processing your personal data:
+                    </p>
+
+                    <table class="gdpr-table">
+                        <thead>
+                            <tr>
+                                <th>Principle</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Lawfulness, Fairness & Transparency</td>
+                                <td>We process your data lawfully, fairly, and in a transparent manner.</td>
+                            </tr>
+                            <tr>
+                                <td>Purpose Limitation</td>
+                                <td>We collect data for specified, explicit, and legitimate purposes.</td>
+                            </tr>
+                            <tr>
+                                <td>Data Minimization</td>
+                                <td>We only collect data that is adequate, relevant, and limited to what is necessary.</td>
+                            </tr>
+                            <tr>
+                                <td>Accuracy</td>
+                                <td>We keep personal data accurate and up to date.</td>
+                            </tr>
+                            <tr>
+                                <td>Storage Limitation</td>
+                                <td>We retain personal data for no longer than necessary.</td>
+                            </tr>
+                            <tr>
+                                <td>Integrity & Confidentiality</td>
+                                <td>We process data securely using appropriate technical and organizational measures.</td>
+                            </tr>
+                            <tr>
+                                <td>Accountability</td>
+                                <td>We take responsibility for complying with these principles.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Data Collection Section -->
+            <section id="data-collection" class="gdpr-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-database"></i> 3. Data We Collect</h2>
+                    <p class="section-intro">Types of personal data we collect and how we collect it.</p>
+                </div>
+
+                <div class="gdpr-point">
+                    <p class="point-content">
+                        We collect several types of personal data to provide and improve our services:
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-user"></i> Personal Identification Information</h3>
+                    <ul class="gdpr-list">
+                        <li>Name, email address, and contact details</li>
+                        <li>Account credentials and profile information</li>
+                        <li>Billing and payment information</li>
+                    </ul>
+
+                    <h3 class="point-title"><i class="fas fa-desktop"></i> Technical Data</h3>
+                    <ul class="gdpr-list">
+                        <li>IP address, browser type, and device information</li>
+                        <li>Usage data and website interaction metrics</li>
+                        <li>Cookies and similar technologies data</li>
+                    </ul>
+
+                    <h3 class="point-title"><i class="fas fa-book"></i> Content Data</h3>
+                    <ul class="gdpr-list">
+                        <li>Documents, files, and materials you upload</li>
+                        <li>Preferences and settings you configure</li>
+                        <li>Search queries and reading history</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-shield-alt"></i> Legal Basis</div>
+                        <p>We only collect personal data when we have a legal basis to do so, such as your consent,
+                        performance of a contract, or our legitimate interests that are not overridden by your rights.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Use Section -->
+            <section id="data-use" class="gdpr-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-cogs"></i> 4. How We Use Your Data</h2>
+                    <p class="section-intro">Purposes for which we process your personal data.</p>
+                </div>
+
+                <div class="gdpr-point">
+                    <p class="point-content">
+                        We use your personal data for the following purposes:
+                    </p>
+
+                    <table class="gdpr-table">
+                        <thead>
+                            <tr>
+                                <th>Purpose</th>
+                                <th>Legal Basis</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Providing and maintaining our services</td>
+                                <td>Performance of a contract</td>
+                            </tr>
+                            <tr>
+                                <td>Account management and customer support</td>
+                                <td>Performance of a contract</td>
+                            </tr>
+                            <tr>
+                                <td>Processing payments and preventing fraud</td>
+                                <td>Legal obligation and legitimate interests</td>
+                            </tr>
+                            <tr>
+                                <td>Communicating with you about service updates</td>
+                                <td>Legitimate interests</td>
+                            </tr>
+                            <tr>
+                                <td>Improving our services and user experience</td>
+                                <td>Legitimate interests</td>
+                            </tr>
+                            <tr>
+                                <td>Marketing and promotional communications</td>
+                                <td>Consent or legitimate interests</td>
+                            </tr>
+                            <tr>
+                                <td>Complying with legal obligations</td>
+                                <td>Legal obligation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Data Sharing Section -->
+            <section id="data-sharing" class="gdpr-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-share-alt"></i> 5. Data Sharing & Disclosure</h2>
+                    <p class="section-intro">How and when we share your data with third parties.</p>
+                </div>
+
+                <div class="gdpr-point">
+                    <p class="point-content">
+                        We may share your personal data with third parties in the following circumstances:
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-building"></i> Service Providers</h3>
+                    <p class="point-content">
+                        We engage carefully selected third-party service providers to perform functions on our behalf,
+                        such as hosting, payment processing, analytics, and customer support. These providers only
+                        process your data according to our instructions and are subject to appropriate data protection agreements.
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-gavel"></i> Legal Requirements</h3>
+                    <p class="point-content">
+                        We may disclose your personal data if required to do so by law or in response to valid requests
+                        by public authorities (e.g., court orders, subpoenas).
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-handshake"></i> Business Transfers</h3>
+                    <p class="point-content">
+                        In the event of a merger, acquisition, or sale of all or a portion of our assets, your personal
+                        data may be transferred to the acquiring entity, subject to appropriate confidentiality commitments.
+                    </p>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-check-circle"></i> International Transfers</div>
+                        <p>When transferring data outside the EU, we ensure appropriate safeguards are in place,
+                        such as Standard Contractual Clauses or Privacy Shield certification for transfers to the US.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Security Section -->
+            <section id="data-security" class="gdpr-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-lock"></i> 6. Data Security</h2>
+                    <p class="section-intro">Measures we take to protect your personal data.</p>
+                </div>
+
+                <div class="gdpr-point">
+                    <p class="point-content">
+                        We implement appropriate technical and organizational measures to ensure a level of security
+                        appropriate to the risk, including:
+                    </p>
+
+                    <ul class="gdpr-list">
+                        <li>Encryption of data in transit and at rest</li>
+                        <li>Regular security assessments and penetration testing</li>
+                        <li>Access controls and authentication mechanisms</li>
+                        <li>Staff training on data protection and security best practices</li>
+                        <li>Incident response and business continuity plans</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-user-shield"></i> Security Certifications</div>
+                        <p>Our infrastructure providers maintain industry-standard security certifications,
+                        including ISO 27001, SOC 2, and others, to ensure the highest level of data protection.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Rights Section -->
+            <section id="rights" class="rights-section">
+                <h2 class="rights-title">Your Data Protection Rights</h2>
+                <p class="rights-description">Under GDPR, you have several rights regarding your personal data.</p>
+
+                <div class="right-category">
+                    <div class="right-header">
+                        <div class="right-title">
+                            <i class="fas fa-eye"></i>
+                            <span>Right to Access</span>
+                        </div>
+                    </div>
+                    <p class="right-description">
+                        You have the right to request copies of your personal data that we hold.
+                    </p>
+                    <div class="right-exercise">
+                        <p>To exercise this right, you can download your data directly from your account settings or contact us for a complete copy.</p>
+                        <a href="#" class="right-action">Access My Data</a>
+                    </div>
+                </div>
+
+                <div class="right-category">
+                    <div class="right-header">
+                        <div class="right-title">
+                            <i class="fas fa-edit"></i>
+                            <span>Right to Rectification</span>
+                        </div>
+                    </div>
+                    <p class="right-description">
+                        You have the right to request correction of inaccurate or incomplete personal data.
+                    </p>
+                    <div class="right-exercise">
+                        <p>You can update most of your personal information directly in your account settings.</p>
+                        <a href="#" class="right-action">Update My Information</a>
+                    </div>
+                </div>
+
+                <div class="right-category">
+                    <div class="right-header">
+                        <div class="right-title">
+                            <i class="fas fa-trash-alt"></i>
+                            <span>Right to Erasure</span>
+                        </div>
+                    </div>
+                    <p class="right-description">
+                        You have the right to request the deletion of your personal data under certain circumstances.
+                    </p>
+                    <div class="right-exercise">
+                        <p>You can delete your account and associated data from your account settings, or contact us for assistance.</p>
+                        <a href="#" class="right-action">Request Data Deletion</a>
+                    </div>
+                </div>
+
+                <div class="right-category">
+                    <div class="right-header">
+                        <div class="right-title">
+                            <i class="fas fa-pause-circle"></i>
+                            <span>Right to Restrict Processing</span>
+                        </div>
+                    </div>
+                    <p class="right-description">
+                        You have the right to request the restriction of processing of your personal data in certain situations.
+                    </p>
+                    <div class="right-exercise">
+                        <p>Contact our Data Protection Officer to discuss restricting the processing of your data.</p>
+                        <a href="#contact" class="right-action">Contact DPO</a>
+                    </div>
+                </div>
+
+                <div class="right-category">
+                    <div class="right-header">
+                        <div class="right-title">
+                            <i class="fas fa-download"></i>
+                            <span>Right to Data Portability</span>
+                        </div>
+                    </div>
+                    <p class="right-description">
+                        You have the right to receive your personal data in a structured, commonly used, and machine-readable format.
+                    </p>
+                    <div class="right-exercise">
+                        <p>You can export your data directly from your account settings in multiple formats.</p>
+                        <a href="#" class="right-action">Export My Data</a>
+                    </div>
+                </div>
+
+                <div class="right-category">
+                    <div class="right-header">
+                        <div class="right-title">
+                            <i class="fas fa-times-circle"></i>
+                            <span>Right to Object</span>
+                        </div>
+                    </div>
+                    <p class="right-description">
+                        You have the right to object to the processing of your personal data in certain circumstances, including for direct marketing.
+                    </p>
+                    <div class="right-exercise">
+                        <p>You can manage your marketing preferences in your account settings or unsubscribe from marketing emails.</p>
+                        <a href="#" class="right-action">Manage Preferences</a>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <div class="highlight-title"><i class="fas fa-info-circle"></i> Exercising Your Rights</div>
+                    <p>We will respond to all legitimate requests within one month. Please note that we may need to verify
+                    your identity before processing certain requests. In some cases, we may have legal grounds to refuse
+                    your request, which we will explain if applicable.</p>
+                </div>
+            </section>
+
+            <!-- DPO Section -->
+            <section id="dpo" class="gdpr-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-user-tie"></i> 8. Data Protection Officer</h2>
+                    <p class="section-intro">Our dedicated resource for data protection matters.</p>
+                </div>
+
+                <div class="gdpr-point">
+                    <p class="point-content">
+                        We have appointed a Data Protection Officer (DPO) to oversee compliance with data protection laws,
+                        including GDPR. Our DPO can be contacted directly with any questions or concerns about our data
+                        protection practices.
+                    </p>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-envelope"></i> Contact Our DPO</div>
+                        <p>Email: <a href="mailto:dpo@elibgen.com">dpo@elibgen.com</a><br>
+                        Phone: +1 (555) 123-GDPR<br>
+                        Postal: Data Protection Officer, E-LibGen Inc., 123 Privacy Lane, San Francisco, CA 94105</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Breach Section -->
+            <section id="breach" class="gdpr-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> 9. Data Breach Procedures</h2>
+                    <p class="section-intro">Our approach to handling potential data breaches.</p>
+                </div>
+
+                <div class="gdpr-point">
+                    <p class="point-content">
+                        In the unlikely event of a personal data breach, we have implemented procedures to:
+                    </p>
+
+                    <ul class="gdpr-list">
+                        <li>Quickly identify and contain the breach</li>
+                        <li>Assess the risk to individuals' rights and freedoms</li>
+                        <li>Notify the relevant supervisory authority within 72 hours when required</li>
+                        <li>Communicate with affected individuals when there is a high risk to their rights and freedoms</li>
+                        <li>Document all breaches, regardless of whether notification was required</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-shield-alt"></i> Proactive Protection</div>
+                        <p>We regularly test our security measures and have incident response plans in place to minimize
+                        the impact of any potential data breach.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="contact-section">
+                <h2 class="contact-title">Contact Us</h2>
+                <p class="contact-description">If you have any questions about our GDPR compliance or data protection practices, please contact us.</p>
+
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email</h4>
+                        <p><a href="mailto:privacy@elibgen.com">privacy@elibgen.com</a></p>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>Phone</h4>
+                        <p><a href="tel:+11234567890">+1 (123) 456-7890</a></p>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-mail-bulk"></i>
+                        </div>
+                        <h4>Postal Address</h4>
+                        <p>E-LibGen Inc.<br>Attn: Privacy Team<br>123 Privacy Lane<br>San Francisco, CA 94105</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>E-LibGen</h3>
+                    <p>The ultimate full-stack e-library with AI PDF generation capabilities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/">Home</a></li>
+                        <li><a href="/e-lib-gen/pages/library.html">Library</a></li>
+                        <li><a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a></li>
+                        <li><a href="/e-lib-gen/pages/publishers.html">Publishers</a></li>
+                        <li><a href="/e-lib-gen/pages/about.html">About Us</a></li>
+                        <li><a href="/e-lib-gen/pages/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/help.html">Help Center</a></li>
+                        <li><a href="/e-lib-gen/pages/api.html">API Documentation</a></li>
+                        <li><a href="/e-lib-gen/pages/community.html">Community Forum</a></li>
+                        <li><a href="/e-lib-gen/pages/blog.html">Blog</a></li>
+                        <li><a href="/e-lib-gen/pages/tutorials.html">Tutorials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/privacy.html">Privacy Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/terms.html">Terms of Service</a></li>
+                        <li><a href="/e-lib-gen/pages/copyright.html">Copyright</a></li>
+                        <li><a href="/e-lib-gen/pages/cookies.html">Cookies Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/gdpr.html">GDPR Compliance</a></li>
+                        <li><a href="/e-lib-gen/pages/dmca.html">DMCA Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 E-LibGen. Built with Next.js, TypeScript, and Tailwind CSS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Table of Contents highlighting
+            const sections = document.querySelectorAll('.gdpr-section, .rights-section');
+            const tocItems = document.querySelectorAll('.toc-item');
+            const headerHeight = document.querySelector('header').offsetHeight;
+
+            function highlightToc() {
+                let currentSection = '';
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+
+                    if (window.pageYOffset >= (sectionTop - headerHeight - 50)) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                tocItems.forEach(item => {
+                    item.classList.remove('active');
+                    const link = item.querySelector('a');
+                    if (link.getAttribute('href').substring(1) === currentSection) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - headerHeight - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Highlight TOC on scroll
+            window.addEventListener('scroll', highlightToc);
+            highlightToc();
+        });
+    </script>
+</body>
+
+</html>

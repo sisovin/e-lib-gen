@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - E-Library & AI PDF Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Terms Hero */
+        .terms-hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+        }
+        
+        .terms-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .terms-hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .last-updated {
+            background: white;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Terms Layout */
+        .terms-layout {
+            display: flex;
+            gap: 40px;
+            padding: 60px 0;
+        }
+        
+        /* Table of Contents */
+        .terms-toc {
+            width: 300px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 100px;
+            align-self: flex-start;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+        
+        .toc-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .toc-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .toc-title i {
+            color: var(--primary);
+        }
+        
+        .toc-list {
+            list-style: none;
+        }
+        
+        .toc-item {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .toc-item.active {
+            border-left-color: var(--primary);
+        }
+        
+        .toc-item a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .toc-item.active a, .toc-item a:hover {
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        /* Main Content */
+        .terms-content {
+            flex: 1;
+        }
+        
+        .terms-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            scroll-margin-top: 100px;
+        }
+        
+        .section-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+        }
+        
+        .section-intro {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        /* Terms Content */
+        .terms-point {
+            margin-bottom: 25px;
+        }
+        
+        .point-title {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .point-title i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+        
+        .point-content {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        .point-content p {
+            margin-bottom: 15px;
+        }
+        
+        .highlight-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        
+        .highlight-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        /* List Styles */
+        .terms-list {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .terms-list li {
+            margin-bottom: 10px;
+            color: var(--gray);
+        }
+        
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        
+        .data-table th {
+            background: #f8fafc;
+            text-align: left;
+            padding: 12px 15px;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+            color: var(--gray);
+        }
+        
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Acceptance Section */
+        .acceptance-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .acceptance-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .acceptance-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .acceptance-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .acceptance-btn {
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-accept {
+            background: var(--accent);
+            color: white;
+            border: none;
+        }
+        
+        .btn-accept:hover {
+            background: #0d9669;
+        }
+        
+        .btn-decline {
+            background: transparent;
+            border: 1px solid var(--light-gray);
+            color: var(--gray);
+        }
+        
+        .btn-decline:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .terms-layout {
+                flex-direction: column;
+            }
+            
+            .terms-toc {
+                width: 100%;
+                position: relative;
+                top: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .terms-section, .acceptance-section {
+                padding: 25px;
+            }
+            
+            .acceptance-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .terms-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .data-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="/e-lib-gen/" class="logo">
+                <i class="fas fa-book-open"></i>
+                E-LibGen
+            </a>
+            
+            <nav class="nav-links">
+                <a href="/e-lib-gen/">Home</a>
+                <a href="/e-lib-gen/pages/library.html">Library</a>
+                <a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a>
+                <a href="/e-lib-gen/pages/publishers.html">Publishers</a>
+                <a href="/e-lib-gen/pages/about.html">About</a>
+                <a href="/e-lib-gen/pages/contact.html">Contact</a>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="/e-lib-gen/pages/signin.html" class="btn btn-outline">Sign In</a>
+                <a href="/e-lib-gen/pages/signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Terms Hero -->
+    <section class="terms-hero">
+        <div class="container">
+            <h1>Terms of Service</h1>
+            <p>Please read these terms carefully before using our e-library and AI PDF generation services.</p>
+            <div class="last-updated">
+                <i class="fas fa-history"></i>
+                Last updated: October 15, 2023
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms Layout -->
+    <div class="container terms-layout">
+        <!-- Table of Contents -->
+        <div class="terms-toc">
+            <div class="toc-card">
+                <h3 class="toc-title"><i class="fas fa-list"></i> Contents</h3>
+                <ul class="toc-list">
+                    <li class="toc-item active"><a href="#agreement">1. Agreement to Terms</a></li>
+                    <li class="toc-item"><a href="#accounts">2. User Accounts</a></li>
+                    <li class="toc-item"><a href="#access">3. Access to Services</a></li>
+                    <li class="toc-item"><a href="#content">4. User Content</a></li>
+                    <li class="toc-item"><a href="#ai-content">5. AI-Generated Content</a></li>
+                    <li class="toc-item"><a href="#intellectual">6. Intellectual Property</a></li>
+                    <li class="toc-item"><a href="#payments">7. Payments & Billing</a></li>
+                    <li class="toc-item"><a href="#termination">8. Termination</a></li>
+                    <li class="toc-item"><a href="#disclaimer">9. Disclaimer</a></li>
+                    <li class="toc-item"><a href="#liability">10. Limitation of Liability</a></li>
+                    <li class="toc-item"><a href="#disputes">11. Dispute Resolution</a></li>
+                    <li class="toc-item"><a href="#changes">12. Changes to Terms</a></li>
+                    <li class="toc-item"><a href="#contact">13. Contact Information</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="terms-content">
+            <!-- Agreement Section -->
+            <section id="agreement" class="terms-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-handshake"></i> 1. Agreement to Terms</h2>
+                    <p class="section-intro">By accessing or using our services, you agree to be bound by these Terms of Service.</p>
+                </div>
+                
+                <div class="terms-point">
+                    <p class="point-content">
+                        These Terms of Service ("Terms") govern your access to and use of E-LibGen's website, services, and applications (collectively, the "Services"). Please read these Terms carefully before using our Services.
+                    </p>
+                    <p class="point-content">
+                        By accessing or using our Services, you agree to be bound by these Terms and our Privacy Policy. If you do not agree to these Terms, you may not access or use our Services.
+                    </p>
+                    
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-lightbulb"></i> Important</div>
+                        <p>If you are using our Services on behalf of an organization, you are agreeing to these Terms for that organization and representing that you have the authority to bind that organization to these Terms.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- User Accounts Section -->
+            <section id="accounts" class="terms-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-user-circle"></i> 2. User Accounts</h2>
+                    <p class="section-intro">Requirements for creating and maintaining user accounts on our platform.</p>
+                </div>
+                
+                <div class="terms-point">
+                    <h3 class="point-title"><i class="fas fa-user-plus"></i> Account Creation</h3>
+                    <p class="point-content">
+                        To access certain features of our Services, you must create an account. When creating an account, you agree to:
+                    </p>
+                    <ul class="terms-list">
+                        <li>Provide accurate, current, and complete information</li>
+                        <li>Maintain and promptly update your account information</li>
+                        <li>Maintain the security of your password and accept all risks of unauthorized access</li>
+                        <li>Notify us immediately if you discover or suspect any security breaches related to our Services</li>
+                        <li>Take responsibility for all activities that occur under your account</li>
+                    </ul>
+                </div>
+                
+                <div class="terms-point">
+                    <h3 class="point-title"><i class="fas fa-ban"></i> Account Restrictions</h3>
+                    <p class="point-content">
+                        You may not:
+                    </p>
+                    <ul class="terms-list">
+                        <li>Create an account for anyone other than yourself without permission</li>
+                        <li>Use another user's account without permission</li>
+                        <li>Create more than one personal account</li>
+                        <li>Create an account if you are under 13 years of age</li>
+                        <li>Create an account if you are a convicted sex offender</li>
+                        <li>Use our Services if we have previously disabled your account for violations of our Terms or Policies</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Access to Services Section -->
+            <section id="access" class="terms-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-key"></i> 3. Access to Services</h2>
+                    <p class="section-intro">Guidelines for accessing and using our e-library and AI PDF generation services.</p>
+                </div>
+                
+                <div class="terms-point">
+                    <p class="point-content">
+                        We grant you a limited, non-exclusive, non-transferable, and revocable license to access and use our Services for personal, non-commercial use, subject to these Terms.
+                    </p>
+                    
+                    <h3 class="point-title"><i class="fas fa-check-circle"></i> Permitted Uses</h3>
+                    <p class="point-content">
+                        You may:
+                    </p>
+                    <ul class="terms-list">
+                        <li>Access, read, and download content from our library for personal use</li>
+                        <li>Generate PDF documents using our AI tools for personal or educational purposes</li>
+                        <li>Share content in accordance with applicable copyright laws and these Terms</li>
+                        <li>Use our Services for lawful purposes only</li>
+                    </ul>
+                    
+                    <h3 class="point-title"><i class="fas fa-times-circle"></i> Prohibited Uses</h3>
+                    <p class="point-content">
+                        You may not:
+                    </p>
+                    <ul class="terms-list">
+                        <li>Use our Services for any illegal purpose or in violation of any laws</li>
+                        <li>Violate or encourage others to violate the rights of third parties</li>
+                        <li>Post, upload, or share any content that is illegal, abusive, harassing, or objectionable</li>
+                        <li>Use our Services to generate content for malicious or fraudulent purposes</li>
+                        <li>Attempt to circumvent any content-filtering techniques we employ</li>
+                        <li>Attempt to access portions of our Services you are not authorized to access</li>
+                        <li>Use our Services to compete with us or to develop similar services</li>
+                        <li>Use any automated means to access our Services without our permission</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- User Content Section -->
+            <section id="content" class="terms-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-file-upload"></i> 4. User Content</h2>
+                    <p class="section-intro">Policies regarding content that users upload, submit, or generate through our Services.</p>
+                </div>
+                
+                <div class="terms-point">
+                    <p class="point-content">
+                        Our Services allow you to upload, submit, store, send, or receive content. You retain ownership of any intellectual property rights that you hold in that content.
+                    </p>
+                    
+                    <h3 class="point-title"><i class="fas fa license"></i> License to E-LibGen</h3>
+                    <p class="point-content">
+                        When you upload, submit, store, send, or receive content to or through our Services, you give E-LibGen a worldwide license to use, host, store, reproduce, modify, create derivative works, communicate, publish, publicly perform, publicly display, and distribute such content.
+                    </p>
+                    <p class="point-content">
+                        This license is for the limited purpose of operating, promoting, and improving our Services, and to develop new ones. This license continues even if you stop using our Services.
+                    </p>
+                    
+                    <h3 class="point-title"><i class="fas fa-check-double"></i> Your Responsibilities</h3>
+                    <p class="point-content">
+                        You are solely responsible for the content you create, upload, or generate using our Services. You represent and warrant that:
+                    </p>
+                    <ul class="terms-list">
+                        <li>You own or have the necessary rights to use and authorize us to use your content</li>
+                        <li>Your content does not violate the rights of any third party</li>
+                        <li>Your content complies with all applicable laws and regulations</li>
+                        <li>Your content does not contain malicious code or viruses</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- AI-Generated Content Section -->
+            <section id="ai-content" class="terms-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-robot"></i> 5. AI-Generated Content</h2>
+                    <p class="section-intro">Specific terms related to content generated by our AI systems.</p>
+                </div>
+                
+                <div class="terms-point">
+                    <p class="point-content">
+                        Our Services include AI-powered tools that can generate text, documents, and other content based on your prompts and inputs. The following terms specifically apply to AI-generated content:
+                    </p>
+                    
+                    <h3 class="point-title"><i class="fas fa-cogs"></i> AI Content Ownership</h3>
+                    <p class="point-content">
+                        Subject to your compliance with these Terms, you own the content generated by our AI tools for you. However, you may not claim ownership over the underlying AI models, algorithms, or systems.
+                    </p>
+                    
+                    <h3 class="point-title"><i class="fas fa-exclamation-triangle"></i> AI Limitations</h3>
+                    <p class="point-content">
+                        You acknowledge that:
+                    </p>
+                    <ul class="terms-list">
+                        <li>AI-generated content may contain errors, inaccuracies, or offensive material</li>
+                        <li>AI-generated content should not be relied upon for critical decisions without human verification</li>
+                        <li>We do not guarantee the accuracy, reliability, or quality of AI-generated content</li>
+                        <li>You are solely responsible for reviewing, editing, and verifying AI-generated content before use</li>
+                    </ul>
+                    
+                    <h3 class="point-title"><i class="fas fa-ban"></i> Prohibited AI Uses</h3>
+                    <p class="point-content">
+                        You may not use our AI tools to:
+                    </p>
+                    <ul class="terms-list">
+                        <li>Generate content that violates these Terms or applicable laws</li>
+                        <li>Create content for deceptive, fraudulent, or malicious purposes</li>
+                        <li>Generate spam, unsolicited commercial content, or bulk content</li>
+                        <li>Impersonate others or create content that falsely represents someone else</li>
+                        <li>Generate content that infringes on intellectual property rights</li>
+                    </ul>
+                    
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-lightbulb"></i> Important Notice</div>
+                        <p>AI-generated content may incorporate data from various sources, including publicly available information. We cannot guarantee that AI-generated content will be unique or free from similarities to existing content.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Additional sections would continue here with similar structure -->
+            
+            <!-- Acceptance Section -->
+            <section class="acceptance-section">
+                <h2 class="acceptance-title">Acceptance of Terms</h2>
+                <p class="acceptance-description">By using our Services, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.</p>
+                
+                <div class="acceptance-actions">
+                    <button class="acceptance-btn btn-accept">
+                        <i class="fas fa-check"></i>
+                        I Accept These Terms
+                    </button>
+                    <button class="acceptance-btn btn-decline">
+                        <i class="fas fa-times"></i>
+                        I Do Not Accept
+                    </button>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="terms-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-envelope"></i> 13. Contact Information</h2>
+                    <p class="section-intro">How to contact us with questions about these Terms of Service.</p>
+                </div>
+                
+                <div class="terms-point">
+                    <p class="point-content">
+                        If you have any questions, concerns, or complaints about these Terms, please contact us at:
+                    </p>
+                    
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-envelope"></i> Email</div>
+                        <p><strong>legal@elibgen.com</strong></p>
+                        <p>We strive to respond to all inquiries within 48 hours.</p>
+                    </div>
+                    
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-mail-bulk"></i> Postal Address</div>
+                        <p><strong>E-LibGen Inc.</strong><br>
+                        123 Legal Lane<br>
+                        San Francisco, CA 94105<br>
+                        United States</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>E-LibGen</h3>
+                    <p>The ultimate full-stack e-library with AI PDF generation capabilities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/">Home</a></li>
+                        <li><a href="/e-lib-gen/pages/library.html">Library</a></li>
+                        <li><a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a></li>
+                        <li><a href="/e-lib-gen/pages/publishers.html">Publishers</a></li>
+                        <li><a href="/e-lib-gen/pages/about.html">About Us</a></li>
+                        <li><a href="/e-lib-gen/pages/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/help.html">Help Center</a></li>
+                        <li><a href="/e-lib-gen/pages/api.html">API Documentation</a></li>
+                        <li><a href="/e-lib-gen/pages/community.html">Community Forum</a></li>
+                        <li><a href="/e-lib-gen/pages/blog.html">Blog</a></li>
+                        <li><a href="/e-lib-gen/pages/tutorials.html">Tutorials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/privacy.html">Privacy Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/terms.html">Terms of Service</a></li>
+                        <li><a href="/e-lib-gen/pages/copyright.html">Copyright</a></li>
+                        <li><a href="/e-lib-gen/pages/cookies.html">Cookies Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/gdpr.html">GDPR Compliance</a></li>
+                        <li><a href="/e-lib-gen/pages/dmca.html">DMCA Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 E-LibGen. Built with Next.js, TypeScript, and Tailwind CSS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Table of Contents highlighting
+            const sections = document.querySelectorAll('.terms-section');
+            const tocItems = document.querySelectorAll('.toc-item');
+            const headerHeight = document.querySelector('header').offsetHeight;
+            
+            function highlightToc() {
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    
+                    if (window.pageYOffset >= (sectionTop - headerHeight - 50)) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                tocItems.forEach(item => {
+                    item.classList.remove('active');
+                    const link = item.querySelector('a');
+                    if (link.getAttribute('href').substring(1) === currentSection) {
+                        item.classList.add('active');
+                    }
+                });
+            }
+            
+            // Highlight TOC on scroll
+            window.addEventListener('scroll', highlightToc);
+            highlightToc(); // Initial call
+            
+            // Smooth scrolling for TOC links
+            tocItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.querySelector('a').getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - headerHeight - 20,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update URL hash without jumping
+                    history.pushState(null, null, targetId);
+                });
+            });
+            
+            // Acceptance buttons functionality
+            const acceptBtn = document.querySelector('.btn-accept');
+            const declineBtn = document.querySelector('.btn-decline');
+            
+            acceptBtn.addEventListener('click', function() {
+                alert('Thank you for accepting our Terms of Service. You may now continue using our services.');
+            });
+            
+            declineBtn.addEventListener('click', function() {
+                alert('You must accept our Terms of Service to use our platform. You will be redirected to the home page.');
+                window.location.href = 'index.html';
+            });
+            
+            // Print functionality
+            const printButton = document.getElementById('print-button');
+            if (printButton) {
+                printButton.addEventListener('click', function() {
+                    window.print();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

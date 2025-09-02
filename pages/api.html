@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - E-Library & AI PDF Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --code-bg: #1e1e1e;
+            --code-text: #d4d4d4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+            display: flex;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: var(--dark);
+            color: white;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            overflow-y: auto;
+            padding: 20px 0;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-header i {
+            color: var(--primary);
+        }
+
+        .api-version {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+
+        .menu-section {
+            margin-bottom: 25px;
+        }
+
+        .menu-section h3 {
+            padding: 0 20px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #94a3b8;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: all 0.3s;
+            gap: 12px;
+            font-size: 0.95rem;
+            border-left: 4px solid transparent;
+        }
+
+        .menu-item.active,
+        .menu-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: var(--primary);
+        }
+
+        .menu-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px 0;
+            margin-left: 20px;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .page-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin-bottom: 30px;
+        }
+
+        /* API Section */
+        .api-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .section-description {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        /* Endpoint */
+        .endpoint {
+            margin-bottom: 40px;
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .http-method {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        .method-get {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .method-post {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .method-put {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .method-delete {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .endpoint-url {
+            font-family: monospace;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .endpoint-description {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        /* Parameters */
+        .parameters {
+            margin-bottom: 25px;
+        }
+
+        .parameters-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .parameter-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .parameter-table th {
+            text-align: left;
+            padding: 12px 15px;
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .parameter-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+            color: var(--gray);
+        }
+
+        .parameter-name {
+            font-family: monospace;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        .parameter-type {
+            font-family: monospace;
+            color: var(--secondary);
+        }
+
+        /* Code Examples */
+        .code-examples {
+            margin-bottom: 25px;
+        }
+
+        .code-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 15px;
+        }
+
+        .code-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .code-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .code-content {
+            display: none;
+        }
+
+        .code-content.active {
+            display: block;
+        }
+
+        pre {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+        }
+
+        .hljs {
+            padding: 20px;
+            background: var(--code-bg);
+            color: var(--code-text);
+            border-radius: 8px;
+        }
+
+        /* Response */
+        .response {
+            margin-bottom: 25px;
+        }
+
+        .response-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .response-schema {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 20px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--dark);
+            overflow-x: auto;
+        }
+
+        .json-key {
+            color: var(--primary-dark);
+        }
+
+        .json-string {
+            color: var(--accent);
+        }
+
+        .json-number {
+            color: var(--secondary);
+        }
+
+        .json-boolean {
+            color: #f59e0b;
+        }
+
+        /* Authentication */
+        .auth-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .auth-method {
+            margin-bottom: 25px;
+        }
+
+        .auth-method:last-child {
+            margin-bottom: 0;
+        }
+
+        .auth-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .auth-title i {
+            color: var(--primary);
+        }
+
+        /* Quick Start */
+        .quick-start {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .step {
+            margin-bottom: 25px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .step-content p {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        /* Error Codes */
+        .error-codes {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        .api-footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .endpoint-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .parameter-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .code-tabs {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-code"></i> API Documentation</h2>
+                <div class="api-version">Version 1.2.0</div>
+            </div>
+
+            <div class="sidebar-menu">
+                <div class="menu-section">
+                    <h3>Introduction</h3>
+                    <a href="#overview" class="menu-item active">
+                        <i class="fas fa-home"></i>
+                        <span>Overview</span>
+                    </a>
+                    <a href="#authentication" class="menu-item">
+                        <i class="fas fa-key"></i>
+                        <span>Authentication</span>
+                    </a>
+                    <a href="#quick-start" class="menu-item">
+                        <i class="fas fa-rocket"></i>
+                        <span>Quick Start</span>
+                    </a>
+                </div>
+
+                <div class="menu-section">
+                    <h3>Endpoints</h3>
+                    <a href="#books" class="menu-item">
+                        <i class="fas fa-book"></i>
+                        <span>Books</span>
+                    </a>
+                    <a href="#pdf-generation" class="menu-item">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>PDF Generation</span>
+                    </a>
+                    <a href="#publishers" class="menu-item">
+                        <i class="fas fa-users"></i>
+                        <span>Publishers</span>
+                    </a>
+                    <a href="#users" class="menu-item">
+                        <i class="fas fa-user"></i>
+                        <span>Users</span>
+                    </a>
+                </div>
+
+                <div class="menu-section">
+                    <h3>Resources</h3>
+                    <a href="#error-codes" class="menu-item">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Error Codes</span>
+                    </a>
+                    <a href="#rate-limiting" class="menu-item">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Rate Limiting</span>
+                    </a>
+                    <a href="#changelog" class="menu-item">
+                        <i class="fas fa-history"></i>
+                        <span>Changelog</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h1 class="page-title">E-LibGen API Documentation</h1>
+                <p class="page-description">Welcome to the E-LibGen API documentation. Our API allows developers to
+                    integrate with our e-library platform and AI PDF generation services programmatically.</p>
+            </div>
+
+            <!-- Overview Section -->
+            <section id="overview" class="api-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-home"></i> API Overview</h2>
+                    <p class="section-description">The E-LibGen API provides programmatic access to books, PDF
+                        generation, user management, and more. All API responses are returned in JSON format.</p>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="http-method method-get">GET</span>
+                        <span class="endpoint-url">https://api.elibgen.com/v1/</span>
+                    </div>
+                    <p class="endpoint-description">Base API endpoint. All API requests must be made to this base URL.
+                    </p>
+
+                    <div class="code-examples">
+                        <div class="code-tabs">
+                            <div class="code-tab active" data-tab="curl">cURL</div>
+                            <div class="code-tab" data-tab="javascript">JavaScript</div>
+                            <div class="code-tab" data-tab="python">Python</div>
+                        </div>
+
+                        <div class="code-content active" id="curl">
+                            <pre><code class="language-bash">curl -X GET "https://api.elibgen.com/v1/" \
+  -H "Authorization: Bearer YOUR_API_KEY"</code></pre>
+                        </div>
+
+                        <div class="code-content" id="javascript">
+                            <pre><code class="language-javascript">const response = await fetch('https://api.elibgen.com/v1/', {
+  method: 'GET',
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY'
+  }
+});
+const data = await response.json();
+console.log(data);</code></pre>
+                        </div>
+
+                        <div class="code-content" id="python">
+                            <pre><code class="language-python">import requests
+
+url = "https://api.elibgen.com/v1/"
+headers = {"Authorization": "Bearer YOUR_API_KEY"}
+
+response = requests.get(url, headers=headers)
+data = response.json()
+print(data)</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="response">
+                        <h3 class="response-title">Response</h3>
+                        <pre class="response-schema"><code>{
+  "<span class="json-key">version</span>": "<span class="json-string">1.2.0</span>",
+  "<span class="json-key">status</span>": "<span class="json-string">ok</span>",
+  "<span class="json-key">timestamp</span>": "<span class="json-string">2023-10-15T12:34:56Z</span>",
+  "<span class="json-key">endpoints</span>": {
+    "<span class="json-key">books</span>": "<span class="json-string">/v1/books</span>",
+    "<span class="json-key">pdf</span>": "<span class="json-string">/v1/pdf</span>",
+    "<span class="json-key">users</span>": "<span class="json-string">/v1/users</span>",
+    "<span class="json-key">publishers</span>": "<span class="json-string">/v1/publishers</span>"
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Authentication Section -->
+            <section id="authentication" class="auth-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-key"></i> Authentication</h2>
+                    <p class="section-description">All API requests require authentication using API keys. You can
+                        generate and manage your API keys from your account dashboard.</p>
+                </div>
+
+                <div class="auth-method">
+                    <h3 class="auth-title"><i class="fas fa-key"></i> API Keys</h3>
+                    <p>Include your API key in the Authorization header of every request:</p>
+                    <pre><code class="language-http">Authorization: Bearer YOUR_API_KEY</code></pre>
+
+                    <div class="parameters">
+                        <h4 class="parameters-title">Header Parameters</h4>
+                        <table class="parameter-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="parameter-name">Authorization</td>
+                                    <td class="parameter-type">string</td>
+                                    <td>Yes</td>
+                                    <td>Bearer token with your API key</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="auth-method">
+                    <h3 class="auth-title"><i class="fas fa-user-shield"></i> OAuth 2.0</h3>
+                    <p>For user-level access, you can use OAuth 2.0 to authenticate users and request access to their
+                        resources.</p>
+                    <pre><code class="language-http">POST /oauth/token
+Content-Type: application/json
+
+{
+  "grant_type": "authorization_code",
+  "client_id": "YOUR_CLIENT_ID",
+  "client_secret": "YOUR_CLIENT_SECRET",
+  "code": "AUTHORIZATION_CODE"
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Quick Start Section -->
+            <section id="quick-start" class="quick-start">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-rocket"></i> Quick Start</h2>
+                    <p class="section-description">Get up and running with the E-LibGen API in just a few minutes.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Get Your API Key</h4>
+                        <p>Log into your E-LibGen account and navigate to the API section of your dashboard to generate
+                            an API key.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Make Your First Request</h4>
+                        <p>Test your API key by making a request to the base endpoint:</p>
+                        <pre><code class="language-bash">curl -X GET "https://api.elibgen.com/v1/" \
+  -H "Authorization: Bearer YOUR_API_KEY"</code></pre>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Explore the API</h4>
+                        <p>Try out different endpoints to explore the capabilities of the API. Start with fetching books
+                            or generating a simple PDF.</p>
+                        <pre><code class="language-bash"># Get a list of books
+curl -X GET "https://api.elibgen.com/v1/books" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+
+# Generate a PDF
+curl -X POST "https://api.elibgen.com/v1/pdf/generate" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompt": "Introduction to machine learning",
+    "format": "academic"
+  }'</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Books Endpoint Section -->
+            <section id="books" class="api-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-book"></i> Books Endpoints</h2>
+                    <p class="section-description">Access and manage books in the E-LibGen library.</p>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="http-method method-get">GET</span>
+                        <span class="endpoint-url">/v1/books</span>
+                    </div>
+                    <p class="endpoint-description">Retrieve a list of books with optional filtering and pagination.</p>
+
+                    <div class="parameters">
+                        <h4 class="parameters-title">Query Parameters</h4>
+                        <table class="parameter-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="parameter-name">page</td>
+                                    <td class="parameter-type">integer</td>
+                                    <td>No</td>
+                                    <td>Page number for pagination (default: 1)</td>
+                                </tr>
+                                <tr>
+                                    <td class="parameter-name">limit</td>
+                                    <td class="parameter-type">integer</td>
+                                    <td>No</td>
+                                    <td>Number of results per page (default: 20, max: 100)</td>
+                                </tr>
+                                <tr>
+                                    <td class="parameter-name">query</td>
+                                    <td class="parameter-type">string</td>
+                                    <td>No</td>
+                                    <td>Search query to filter books by title, author, or content</td>
+                                </tr>
+                                <tr>
+                                    <td class="parameter-name">category</td>
+                                    <td class="parameter-type">string</td>
+                                    <td>No</td>
+                                    <td>Filter by category (e.g., technology, science, literature)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-examples">
+                        <div class="code-tabs">
+                            <div class="code-tab active" data-tab="curl">cURL</div>
+                            <div class="code-tab" data-tab="javascript">JavaScript</div>
+                        </div>
+
+                        <div class="code-content active" id="curl">
+                            <pre><code class="language-bash">curl -X GET "https://api.elibgen.com/v1/books?page=1&limit=10&query=machine+learning" \
+  -H "Authorization: Bearer YOUR_API_KEY"</code></pre>
+                        </div>
+
+                        <div class="code-content" id="javascript">
+                            <pre><code class="language-javascript">const response = await fetch(
+  'https://api.elibgen.com/v1/books?page=1&limit=10&query=machine+learning',
+  {
+    method: 'GET',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY'
+    }
+  }
+);
+const data = await response.json();
+console.log(data);</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="response">
+                        <h3 class="response-title">Response</h3>
+                        <pre class="response-schema"><code>{
+  "<span class="json-key">status</span>": "<span class="json-string">success</span>",
+  "<span class="json-key">data</span>": {
+    "<span class="json-key">books</span>": [
+      {
+        "<span class="json-key">id</span>": "<span class="json-string">book_12345</span>",
+        "<span class="json-key">title</span>": "<span class="json-string">Introduction to Machine Learning</span>",
+        "<span class="json-key">author</span>": "<span class="json-string">Jane Smith</span>",
+        "<span class="json-key">description</span>": "<span class="json-string">A comprehensive guide to machine learning algorithms and applications.</span>",
+        "<span class="json-key">categories</span>": ["<span class="json-string">technology</span>", "<span class="json-string">science</span>"],
+        "<span class="json-key">published_date</span>": "<span class="json-string">2022-05-15</span>",
+        "<span class="json-key">page_count</span>": <span class="json-number">350</span>,
+        "<span class="json-key">publisher</span>": "<span class="json-string">TechPress</span>"
+      }
+    ],
+    "<span class="json-key">pagination</span>": {
+      "<span class="json-key">page</span>": <span class="json-number">1</span>,
+      "<span class="json-key">limit</span>": <span class="json-number">10</span>,
+      "<span class="json-key">total</span>": <span class="json-number">125</span>,
+      "<span class="json-key">pages</span>": <span class="json-number">13</span>
+    }
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="http-method method-get">GET</span>
+                        <span class="endpoint-url">/v1/books/{id}</span>
+                    </div>
+                    <p class="endpoint-description">Retrieve detailed information about a specific book.</p>
+
+                    <div class="parameters">
+                        <h4 class="parameters-title">Path Parameters</h4>
+                        <table class="parameter-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="parameter-name">id</td>
+                                    <td class="parameter-type">string</td>
+                                    <td>Yes</td>
+                                    <td>The unique identifier of the book</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-examples">
+                        <div class="code-tabs">
+                            <div class="code-tab active" data-tab="curl">cURL</div>
+                        </div>
+
+                        <div class="code-content active" id="curl">
+                            <pre><code class="language-bash">curl -X GET "https://api.elibgen.com/v1/books/book_12345" \
+  -H "Authorization: Bearer YOUR_API_KEY"</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PDF Generation Section -->
+            <section id="pdf-generation" class="api-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-file-pdf"></i> PDF Generation Endpoints</h2>
+                    <p class="section-description">Generate PDF documents using AI based on text prompts.</p>
+                </div>
+
+                <div class="endpoint">
+                    <div class="endpoint-header">
+                        <span class="http-method method-post">POST</span>
+                        <span class="endpoint-url">/v1/pdf/generate</span>
+                    </div>
+                    <p class="endpoint-description">Generate a PDF document from a text prompt using AI.</p>
+
+                    <div class="parameters">
+                        <h4 class="parameters-title">Request Body</h4>
+                        <table class="parameter-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Required</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="parameter-name">prompt</td>
+                                    <td class="parameter-type">string</td>
+                                    <td>Yes</td>
+                                    <td>The text prompt describing what to generate</td>
+                                </tr>
+                                <tr>
+                                    <td class="parameter-name">format</td>
+                                    <td class="parameter-type">string</td>
+                                    <td>No</td>
+                                    <td>Output format: academic, professional, simple (default: professional)</td>
+                                </tr>
+                                <tr>
+                                    <td class="parameter-name">length</td>
+                                    <td class="parameter-type">string</td>
+                                    <td>No</td>
+                                    <td>Desired length: short, medium, long (default: medium)</td>
+                                </tr>
+                                <tr>
+                                    <td class="parameter-name">title</td>
+                                    <td class="parameter-type">string</td>
+                                    <td>No</td>
+                                    <td>Custom title for the generated document</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-examples">
+                        <div class="code-tabs">
+                            <div class="code-tab active" data-tab="curl">cURL</div>
+                            <div class="code-tab" data-tab="javascript">JavaScript</div>
+                        </div>
+
+                        <div class="code-content active" id="curl">
+                            <pre><code class="language-bash">curl -X POST "https://api.elibgen.com/v1/pdf/generate" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompt": "Introduction to machine learning algorithms including supervised and unsupervised learning",
+    "format": "academic",
+    "length": "medium",
+    "title": "Machine Learning Fundamentals"
+  }'</code></pre>
+                        </div>
+
+                        <div class="code-content" id="javascript">
+                            <pre><code class="language-javascript">const response = await fetch('https://api.elibgen.com/v1/pdf/generate', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({
+    prompt: 'Introduction to machine learning algorithms including supervised and unsupervised learning',
+    format: 'academic',
+    length: 'medium',
+    title: 'Machine Learning Fundamentals'
+  })
+});
+const data = await response.json();
+console.log(data);</code></pre>
+                        </div>
+                    </div>
+
+                    <div class="response">
+                        <h3 class="response-title">Response</h3>
+                        <pre class="response-schema"><code>{
+  "<span class="json-key">status</span>": "<span class="json-string">success</span>",
+  "<span class="json-key">data</span>": {
+    "<span class="json-key">id</span>": "<span class="json-string">pdf_67890</span>",
+    "<span class="json-key">title</span>": "<span class="json-string">Machine Learning Fundamentals</span>",
+    "<span class="json-key">status</span>": "<span class="json-string">processing</span>",
+    "<span class="json-key">estimated_completion</span>": <span class="json-number">30</span>,
+    "<span class="json-key">download_url</span>": "<span class="json-string">https://api.elibgen.com/v1/pdf/download/pdf_67890</span>",
+    "<span class="json-key">created_at</span>": "<span class="json-string">2023-10-15T12:34:56Z</span>"
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Codes Section -->
+            <section id="error-codes" class="error-codes">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-exclamation-circle"></i> Error Codes</h2>
+                    <p class="section-description">Reference for API error codes and their meanings.</p>
+                </div>
+
+                <div class="parameters">
+                    <table class="parameter-table">
+                        <thead>
+                            <tr>
+                                <th>HTTP Status</th>
+                                <th>Error Code</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>400</td>
+                                <td>invalid_request</td>
+                                <td>The request is missing required parameters or contains invalid values</td>
+                            </tr>
+                            <tr>
+                                <td>401</td>
+                                <td>authentication_error</td>
+                                <td>Invalid or missing API key</td>
+                            </tr>
+                            <tr>
+                                <td>403</td>
+                                <td>authorization_error</td>
+                                <td>API key does not have permission for this resource</td>
+                            </tr>
+                            <tr>
+                                <td>404</td>
+                                <td>not_found</td>
+                                <td>The requested resource does not exist</td>
+                            </tr>
+                            <tr>
+                                <td>429</td>
+                                <td>rate_limit_exceeded</td>
+                                <td>Too many requests, rate limit exceeded</td>
+                            </tr>
+                            <tr>
+                                <td>500</td>
+                                <td>server_error</td>
+                                <td>Internal server error</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <div class="api-footer">
+                <p>© 2023 E-LibGen API Documentation. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Code tab functionality
+            const codeTabs = document.querySelectorAll('.code-tab');
+
+            codeTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabContainer = tab.closest('.code-tabs');
+                    const contentContainer = tabContainer.nextElementSibling;
+                    const tabName = tab.getAttribute('data-tab');
+
+                    // Remove active class from all tabs
+                    tabContainer.querySelectorAll('.code-tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+
+                    // Hide all code content
+                    contentContainer.querySelectorAll('.code-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+
+                    // Show selected code content
+                    contentContainer.querySelector(`#${tabName}`).classList.add('active');
+                });
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        // Update active menu item
+                        document.querySelectorAll('.menu-item').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        this.classList.add('active');
+
+                        // Scroll to target
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 20,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Syntax highlighting for dynamic content
+            document.querySelectorAll('pre code').forEach((block) => {
+                hljs.highlightElement(block);
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookies Policy - E-Library & AI PDF Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Cookies Hero */
+        .cookies-hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+        }
+
+        .cookies-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .cookies-hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .last-updated {
+            background: white;
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Cookies Layout */
+        .cookies-layout {
+            display: flex;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        /* Table of Contents */
+        .cookies-toc {
+            width: 300px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 100px;
+            align-self: flex-start;
+            max-height: calc(100vh - 140px);
+            overflow-y: auto;
+        }
+
+        .toc-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .toc-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toc-title i {
+            color: var(--primary);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .toc-item.active {
+            border-left-color: var(--primary);
+        }
+
+        .toc-item a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .toc-item.active a,
+        .toc-item a:hover {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .cookies-content {
+            flex: 1;
+        }
+
+        .cookies-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .section-intro {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* Cookies Content */
+        .cookies-point {
+            margin-bottom: 25px;
+        }
+
+        .point-title {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .point-title i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .point-content {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .point-content p {
+            margin-bottom: 15px;
+        }
+
+        .highlight-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+
+        .highlight-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        /* List Styles */
+        .cookies-list {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .cookies-list li {
+            margin-bottom: 10px;
+            color: var(--gray);
+        }
+
+        /* Table Styles */
+        .cookies-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .cookies-table th {
+            background: #f8fafc;
+            text-align: left;
+            padding: 12px 15px;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .cookies-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+            color: var(--gray);
+        }
+
+        .cookies-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Cookie Settings */
+        .cookie-settings {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .settings-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .settings-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .cookie-category {
+            margin-bottom: 25px;
+            padding: 20px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .category-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+
+        .category-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .cookies-in-category {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .cookie-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .cookie-item:last-child {
+            border-bottom: none;
+        }
+
+        .cookie-name {
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .cookie-purpose {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .cookie-duration {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .settings-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .save-settings {
+            padding: 12px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .save-settings:hover {
+            background: var(--primary-dark);
+        }
+
+        .reset-settings {
+            padding: 12px 25px;
+            background: transparent;
+            color: var(--gray);
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reset-settings:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .contact-description {
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .contact-method {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .contact-method h4 {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .contact-method p {
+            color: var(--gray);
+        }
+
+        .contact-method a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .contact-method a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cookies-layout {
+                flex-direction: column;
+            }
+
+            .cookies-toc {
+                width: 100%;
+                position: relative;
+                top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cookies-section,
+            .cookie-settings,
+            .contact-section {
+                padding: 25px;
+            }
+
+            .contact-methods {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .settings-actions {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .cookies-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cookies-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .category-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="/e-lib-gen/" class="logo">
+                <i class="fas fa-book-open"></i>
+                E-LibGen
+            </a>
+
+            <nav class="nav-links">
+                <a href="/e-lib-gen/">Home</a>
+                <a href="/e-lib-gen/pages/library.html">Library</a>
+                <a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a>
+                <a href="/e-lib-gen/pages/publishers.html">Publishers</a>
+                <a href="/e-lib-gen/pages/about.html">About</a>
+                <a href="/e-lib-gen/pages/contact.html">Contact</a>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="/e-lib-gen/pages/signin.html" class="btn btn-outline">Sign In</a>
+                <a href="/e-lib-gen/pages/signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cookies Hero -->
+    <section class="cookies-hero">
+        <div class="container">
+            <h1>Cookies Policy</h1>
+            <p>Learn how we use cookies and similar technologies to enhance your experience on our platform.</p>
+            <div class="last-updated">
+                <i class="fas fa-history"></i>
+                Last updated: October 15, 2023
+            </div>
+        </div>
+    </section>
+
+    <!-- Cookies Layout -->
+    <div class="container cookies-layout">
+        <!-- Table of Contents -->
+        <div class="cookies-toc">
+            <div class="toc-card">
+                <h3 class="toc-title"><i class="fas fa-list"></i> Contents</h3>
+                <ul class="toc-list">
+                    <li class="toc-item active"><a href="#introduction">1. Introduction</a></li>
+                    <li class="toc-item"><a href="#what-are-cookies">2. What Are Cookies?</a></li>
+                    <li class="toc-item"><a href="#types-of-cookies">3. Types of Cookies</a></li>
+                    <li class="toc-item"><a href="#cookies-we-use">4. Cookies We Use</a></li>
+                    <li class="toc-item"><a href="#purpose">5. Purpose of Cookies</a></li>
+                    <li class="toc-item"><a href="#third-party">6. Third-Party Cookies</a></li>
+                    <li class="toc-item"><a href="#managing">7. Managing Cookies</a></li>
+                    <li class="toc-item"><a href="#changes">8. Changes to Policy</a></li>
+                    <li class="toc-item"><a href="#contact">9. Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="cookies-content">
+            <!-- Introduction Section -->
+            <section id="introduction" class="cookies-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-info-circle"></i> 1. Introduction</h2>
+                    <p class="section-intro">Overview of our use of cookies and similar technologies on our platform.</p>
+                </div>
+
+                <div class="cookies-point">
+                    <p class="point-content">
+                        At E-LibGen, we use cookies and similar technologies to provide, secure, and improve our
+                        services. This Cookies Policy explains what cookies are, how we use them, and how you can manage
+                        your cookie preferences.
+                    </p>
+                    <p class="point-content">
+                        By using our website and services, you consent to the use of cookies in accordance with this
+                        policy. If you do not agree to our use of cookies, you can adjust your browser settings to
+                        refuse cookies or alert you when cookies are being sent.
+                    </p>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-lightbulb"></i> Important</div>
+                        <p>Some features of our website may not function properly without cookies. Essential cookies are
+                            necessary for the basic functionality of our platform.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- What Are Cookies Section -->
+            <section id="what-are-cookies" class="cookies-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-cookie"></i> 2. What Are Cookies?</h2>
+                    <p class="section-intro">Understanding what cookies are and how they work.</p>
+                </div>
+
+                <div class="cookies-point">
+                    <p class="point-content">
+                        Cookies are small text files that are placed on your device (computer, tablet, or mobile) when
+                        you visit websites. They are widely used to make websites work more efficiently and provide
+                        information to the website owners.
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-microchip"></i> How Cookies Work</h3>
+                    <p class="point-content">
+                        When you visit our website, we may place cookies on your device. These cookies:
+                    </p>
+                    <ul class="cookies-list">
+                        <li>Are stored in your web browser</li>
+                        <li>Can be persistent (remaining until you delete them) or session-based (expiring when you
+                            close your browser)</li>
+                        <li>Contain information that is transferred to your device</li>
+                        <li>Help us recognize your device on subsequent visits</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-shield-alt"></i> Security</div>
+                        <p>Cookies cannot be used to run programs or deliver viruses to your computer. They are uniquely
+                            assigned to you and can only be read by the web server that issued the cookie.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Types of Cookies Section -->
+            <section id="types-of-cookies" class="cookies-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-layer-group"></i> 3. Types of Cookies</h2>
+                    <p class="section-intro">Different categories of cookies used on our platform.</p>
+                </div>
+
+                <div class="cookies-point">
+                    <p class="point-content">
+                        We use several types of cookies for different purposes. These include:
+                    </p>
+
+                    <table class="cookies-table">
+                        <thead>
+                            <tr>
+                                <th>Cookie Type</th>
+                                <th>Purpose</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Essential Cookies</td>
+                                <td>Necessary for the website to function properly</td>
+                                <td>Session or persistent</td>
+                            </tr>
+                            <tr>
+                                <td>Performance Cookies</td>
+                                <td>Collect information about how visitors use our website</td>
+                                <td>Persistent</td>
+                            </tr>
+                            <tr>
+                                <td>Functionality Cookies</td>
+                                <td>Remember choices you make and provide enhanced features</td>
+                                <td>Persistent</td>
+                            </tr>
+                            <tr>
+                                <td>Targeting Cookies</td>
+                                <td>Used to deliver relevant advertisements and track campaigns</td>
+                                <td>Persistent</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Cookies We Use Section -->
+            <section id="cookies-we-use" class="cookies-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-list-alt"></i> 4. Cookies We Use</h2>
+                    <p class="section-intro">Specific cookies used on the E-LibGen platform.</p>
+                </div>
+
+                <div class="cookies-point">
+                    <p class="point-content">
+                        The table below provides more information about the cookies we use and why we use them:
+                    </p>
+
+                    <table class="cookies-table">
+                        <thead>
+                            <tr>
+                                <th>Cookie Name</th>
+                                <th>Type</th>
+                                <th>Purpose</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>session_id</td>
+                                <td>Essential</td>
+                                <td>Maintain your login session</td>
+                                <td>Session</td>
+                            </tr>
+                            <tr>
+                                <td>user_preferences</td>
+                                <td>Functionality</td>
+                                <td>Store your interface preferences</td>
+                                <td>1 year</td>
+                            </tr>
+                            <tr>
+                                <td>_ga</td>
+                                <td>Performance</td>
+                                <td>Google Analytics - distinguish users</td>
+                                <td>2 years</td>
+                            </tr>
+                            <tr>
+                                <td>_gid</td>
+                                <td>Performance</td>
+                                <td>Google Analytics - distinguish users</td>
+                                <td>24 hours</td>
+                            </tr>
+                            <tr>
+                                <td>_gat</td>
+                                <td>Performance</td>
+                                <td>Google Analytics - throttle request rate</td>
+                                <td>1 minute</td>
+                            </tr>
+                            <tr>
+                                <td>affiliate_token</td>
+                                <td>Targeting</td>
+                                <td>Track affiliate referrals</td>
+                                <td>30 days</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Purpose of Cookies Section -->
+            <section id="purpose" class="cookies-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-bullseye"></i> 5. Purpose of Cookies</h2>
+                    <p class="section-intro">Why we use cookies and how they benefit your experience.</p>
+                </div>
+
+                <div class="cookies-point">
+                    <h3 class="point-title"><i class="fas fa-user-check"></i> Authentication</h3>
+                    <p class="point-content">
+                        We use cookies to recognize you when you visit our website and to maintain your logged-in
+                        status. This allows you to access personalized features without needing to sign in repeatedly.
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-cog"></i> Preferences</h3>
+                    <p class="point-content">
+                        Cookies help us remember your settings and preferences, such as your preferred language, font
+                        size, and dark/light mode selection.
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-chart-bar"></i> Analytics</h3>
+                    <p class="point-content">
+                        We use analytics cookies to collect information about how visitors interact with our website.
+                        This helps us improve the website's structure, content, and functionality.
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-ad"></i> Advertising</h3>
+                    <p class="point-content">
+                        Cookies allow us to deliver targeted advertisements that are more relevant to your interests.
+                        They also help us measure the effectiveness of our advertising campaigns.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Third-Party Cookies Section -->
+            <section id="third-party" class="cookies-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-external-link-alt"></i> 6. Third-Party Cookies</h2>
+                    <p class="section-intro">Understanding cookies set by services outside of E-LibGen.</p>
+                </div>
+
+                <div class="cookies-point">
+                    <p class="point-content">
+                        In addition to our own cookies, we may also use various third-party cookies to report usage
+                        statistics of the website, deliver advertisements, and provide other services.
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-chart-pie"></i> Analytics Services</h3>
+                    <p class="point-content">
+                        We use Google Analytics to help us analyze how users interact with our website. Google Analytics
+                        uses cookies to collect information such as how often users visit the website, what pages they
+                        visit, and what other sites they used prior to coming to our website.
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-share-alt"></i> Social Media</h3>
+                    <p class="point-content">
+                        Our website includes social media features, such as the Facebook "Like" button, and widgets,
+                        such as the "Share This" button. These features may collect your IP address and which page you
+                        are visiting on our website, and may set a cookie to enable the feature to function properly.
+                    </p>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-info-circle"></i> Note</div>
+                        <p>We do not have control over these third-party cookies, and they are subject to the respective
+                            privacy policies of these third parties. We recommend that you review the privacy policies
+                            of these third-party services for more information.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Managing Cookies Section -->
+            <section id="managing" class="cookies-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-sliders-h"></i> 7. Managing Cookies</h2>
+                    <p class="section-intro">How you can control and manage cookies on your device.</p>
+                </div>
+
+                <div class="cookies-point">
+                    <p class="point-content">
+                        You have the right to decide whether to accept or reject cookies. You can exercise your cookie
+                        preferences by modifying your browser settings.
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-desktop"></i> Browser Controls</h3>
+                    <p class="point-content">
+                        Most web browsers allow you to control cookies through their settings preferences. However, if
+                        you limit the ability of websites to set cookies, you may worsen your overall user experience,
+                        as it will no longer be personalized to you.
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-mobile-alt"></i> Mobile Devices</h3>
+                    <p class="point-content">
+                        Your mobile device may allow you to control cookies through its settings. Refer to your device's
+                        help material to learn more about how to manage cookies.
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-trash-alt"></i> Deleting Cookies</h3>
+                    <p class="point-content">
+                        You can delete cookies that are already on your device. This will remove all cookies including
+                        those that were set by other websites you have visited.
+                    </p>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-exclamation-triangle"></i> Important Note</div>
+                        <p>If you choose to delete or block cookies, some features of our website may not work as
+                            intended. For example, you may need to re-enter your preferences every time you visit our
+                            site, and some services may not function properly.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cookie Settings Section -->
+            <section class="cookie-settings">
+                <h2 class="settings-title">Cookie Preferences</h2>
+                <p class="settings-description">Manage your cookie preferences for the E-LibGen platform.</p>
+
+                <div class="cookie-category">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Essential Cookies</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked disabled>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p class="category-description">
+                        These cookies are necessary for the website to function and cannot be switched off. They are
+                        usually only set in response to actions made by you such as setting your privacy preferences,
+                        logging in, or filling in forms.
+                    </p>
+                </div>
+
+                <div class="cookie-category">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Performance Cookies</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p class="category-description">
+                        These cookies allow us to count visits and traffic sources so we can measure and improve the
+                        performance of our site. They help us know which pages are the most and least popular and see
+                        how visitors move around the site.
+                    </p>
+                    <div class="cookies-in-category">
+                        <div class="cookie-item">
+                            <div>
+                                <div class="cookie-name">_ga, _gid, _gat</div>
+                                <div class="cookie-purpose">Google Analytics - helps us understand how visitors interact
+                                    with our website</div>
+                            </div>
+                            <div class="cookie-duration">2 years / 24 hours / 1 minute</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cookie-category">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <i class="fas fa-cogs"></i>
+                            <span>Functionality Cookies</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p class="category-description">
+                        These cookies enable the website to provide enhanced functionality and personalization. They may
+                        be set by us or by third-party providers whose services we have added to our pages.
+                    </p>
+                    <div class="cookies-in-category">
+                        <div class="cookie-item">
+                            <div>
+                                <div class="cookie-name">user_preferences</div>
+                                <div class="cookie-purpose">Stores your interface preferences (theme, language, etc.)
+                                </div>
+                            </div>
+                            <div class="cookie-duration">1 year</div>
+                        </div>
+                        <div class="cookie-item">
+                            <div>
+                                <div class="cookie-name">recent_searches</div>
+                                <div class="cookie-purpose">Remembers your recent search queries for convenience</div>
+                            </div>
+                            <div class="cookie-duration">30 days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cookie-category">
+                    <div class="category-header">
+                        <div class="category-title">
+                            <i class="fas fa-ad"></i>
+                            <span>Targeting Cookies</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <p class="category-description">
+                        These cookies may be set through our site by our advertising partners. They may be used by those
+                        companies to build a profile of your interests and show you relevant advertisements on other
+                        sites.
+                    </p>
+                    <div class="cookies-in-category">
+                        <div class="cookie-item">
+                            <div>
+                                <div class="cookie-name">affiliate_token</div>
+                                <div class="cookie-purpose">Tracks affiliate referrals for commission purposes</div>
+                            </div>
+                            <div class="cookie-duration">30 days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="save-settings">Save Preferences</button>
+                    <button class="reset-settings">Reset to Default</button>
+                </div>
+            </section>
+
+            <!-- Changes to Policy Section -->
+            <section id="changes" class="cookies-section">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-sync-alt"></i> 8. Changes to This Policy</h2>
+                    <p class="section-intro">How we update and communicate changes to our Cookies Policy.</p>
+                </div>
+
+                <div class="cookies-point">
+                    <p class="point-content">
+                        We may update this Cookies Policy from time to time to reflect changes in technology, legislation,
+                        or our data use practices. We encourage you to check this page periodically for any changes.
+                    </p>
+
+                    <h3 class="point-title"><i class="fas fa-bell"></i> Notification of Changes</h3>
+                    <p class="point-content">
+                        When we make significant changes to this policy, we will notify you by:
+                    </p>
+                    <ul class="cookies-list">
+                        <li>Posting a prominent notice on our website</li>
+                        <li>Sending an email to registered users</li>
+                        <li>Updating the "Last Updated" date at the top of this policy</li>
+                    </ul>
+
+                    <div class="highlight-box">
+                        <div class="highlight-title"><i class="fas fa-history"></i> Policy History</div>
+                        <p>This policy was last updated on October 15, 2023. The previous update was on March 22, 2023.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="contact-section">
+                <h2 class="contact-title">Have Questions About Our Cookies Policy?</h2>
+                <p class="contact-description">
+                    If you have any questions or concerns about our use of cookies or this Cookies Policy, please don't
+                    hesitate to contact us using the information below.
+                </p>
+
+                <div class="contact-methods">
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email Us</h4>
+                        <p><a href="mailto:privacy@elibgen.com">privacy@elibgen.com</a></p>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>Call Us</h4>
+                        <p><a href="tel:+11234567890">+1 (123) 456-7890</a></p>
+                    </div>
+
+                    <div class="contact-method">
+                        <div class="contact-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h4>Live Chat</h4>
+                        <p>Available during business hours</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>E-LibGen</h3>
+                    <p>The ultimate full-stack e-library with AI PDF generation capabilities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+    
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/">Home</a></li>
+                        <li><a href="/e-lib-gen/pages/library.html">Library</a></li>
+                        <li><a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a></li>
+                        <li><a href="/e-lib-gen/pages/publishers.html">Publishers</a></li>
+                        <li><a href="/e-lib-gen/pages/about.html">About Us</a></li>
+                        <li><a href="/e-lib-gen/pages/contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+    
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/help.html">Help Center</a></li>
+                        <li><a href="/e-lib-gen/pages/api.html">API Documentation</a></li>
+                        <li><a href="/e-lib-gen/pages/community.html">Community Forum</a></li>
+                        <li><a href="/e-lib-gen/pages/blog.html">Blog</a></li>
+                        <li><a href="/e-lib-gen/pages/tutorials.html">Tutorials</a></li>
+                    </ul>
+                </div>
+    
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/privacy.html">Privacy Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/terms.html">Terms of Service</a></li>
+                        <li><a href="/e-lib-gen/pages/copyright.html">Copyright</a></li>
+                        <li><a href="/e-lib-gen/pages/cookies.html">Cookies Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/gdpr.html">GDPR Compliance</a></li>
+                        <li><a href="/e-lib-gen/pages/dmca.html">DMCA Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+    
+            <div class="copyright">
+                <p>&copy; 2023 E-LibGen. Built with Next.js, TypeScript, and Tailwind CSS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Table of Contents highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.cookies-section');
+            const tocItems = document.querySelectorAll('.toc-item');
+            
+            // Highlight active TOC item on scroll
+            window.addEventListener('scroll', function() {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (pageYOffset >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                tocItems.forEach(item => {
+                    item.classList.remove('active');
+                    const href = item.querySelector('a').getAttribute('href').substring(1);
+                    if (href === current) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+            
+            // Smooth scrolling for TOC links
+            document.querySelectorAll('.toc-item a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // Cookie settings functionality
+            const saveSettingsBtn = document.querySelector('.save-settings');
+            const resetSettingsBtn = document.querySelector('.reset-settings');
+            
+            saveSettingsBtn.addEventListener('click', function() {
+                this.textContent = 'Saved!';
+                this.style.background = 'var(--accent)';
+                
+                setTimeout(() => {
+                    this.textContent = 'Save Preferences';
+                    this.style.background = '';
+                }, 2000);
+            });
+            
+            resetSettingsBtn.addEventListener('click', function() {
+                document.querySelectorAll('.toggle-switch input').forEach(checkbox => {
+                    if (!checkbox.disabled) {
+                        checkbox.checked = checkbox.id !== 'targeting-cookies';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

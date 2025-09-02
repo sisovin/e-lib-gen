@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Forum - E-Library & AI PDF Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --forum-bg: #f1f5f9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--forum-bg);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Forum Hero */
+        .forum-hero {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+        }
+        
+        .forum-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .forum-hero p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .forum-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 30px;
+        }
+        
+        .forum-stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Forum Layout */
+        .forum-layout {
+            display: flex;
+            gap: 30px;
+            padding: 40px 0;
+        }
+        
+        /* Sidebar */
+        .forum-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-widget {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+        
+        .widget-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .widget-title i {
+            color: var(--primary);
+        }
+        
+        .categories-list {
+            list-style: none;
+        }
+        
+        .category-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.3s;
+        }
+        
+        .category-item:hover {
+            background: #f8fafc;
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .category-info {
+            flex: 1;
+        }
+        
+        .category-name {
+            font-weight: 500;
+            color: var(--dark);
+            margin-bottom: 3px;
+        }
+        
+        .category-count {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        .active-users {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .user-name {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .user-role {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        /* Main Content */
+        .forum-content {
+            flex: 1;
+        }
+        
+        .forum-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .forum-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+        }
+        
+        .new-thread-btn {
+            padding: 12px 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+        
+        .new-thread-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Thread List */
+        .thread-list {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .thread-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            padding: 15px 20px;
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--gray);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .thread-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            padding: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            transition: background 0.3s;
+        }
+        
+        .thread-item:hover {
+            background: #f8fafc;
+        }
+        
+        .thread-item:last-child {
+            border-bottom: none;
+        }
+        
+        .thread-info {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .thread-icon {
+            width: 48px;
+            height: 48px;
+            background: #e0f2fe;
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .thread-details h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        
+        .thread-details h3 a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .thread-details h3 a:hover {
+            color: var(--primary);
+        }
+        
+        .thread-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        .thread-started {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .thread-activity {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        
+        .thread-replies {
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .thread-views {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+        
+        .thread-latest {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .latest-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .latest-info {
+            font-size: 0.85rem;
+        }
+        
+        .latest-user {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .latest-time {
+            color: var(--gray);
+        }
+        
+        /* Popular Threads */
+        .popular-threads {
+            margin-top: 40px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+        }
+        
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .view-all:hover {
+            text-decoration: underline;
+        }
+        
+        .thread-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .thread-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .thread-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .card-title a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .card-title a:hover {
+            color: var(--primary);
+        }
+        
+        .card-badge {
+            padding: 5px 10px;
+            background: var(--accent);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        
+        .card-excerpt {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        
+        .card-meta {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .card-replies {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .forum-layout {
+                flex-direction: column;
+            }
+            
+            .forum-sidebar {
+                width: 100%;
+            }
+            
+            .thread-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .thread-header, .thread-item {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .forum-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .forum-stats {
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .thread-meta {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .card-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="/e-lib-gen/" class="logo">
+                <i class="fas fa-book-open"></i>
+                E-LibGen
+            </a>
+            
+            <nav class="nav-links">
+                <a href="/e-lib-gen/">Home</a>
+                <a href="/e-lib-gen/pages/library.html">Library</a>
+                <a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a>
+                <a href="/e-lib-gen/pages/publishers.html">Publishers</a>
+                <a href="/e-lib-gen/pages/about.html">About</a>
+                <a href="/e-lib-gen/pages/contact.html">Contact</a>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="/e-lib-gen/pages/signin.html" class="btn btn-outline">Sign In</a>
+                <a href="/e-lib-gen/pages/signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Forum Hero -->
+    <section class="forum-hero">
+        <div class="container">
+            <h1>Community Forum</h1>
+            <p>Connect with other readers, share insights, ask questions, and discuss topics related to books, research, and AI-generated content.</p>
+            
+            <div class="forum-stats">
+                <div class="forum-stat">
+                    <div class="stat-value">5,892</div>
+                    <div class="stat-label">Community Members</div>
+                </div>
+                
+                <div class="forum-stat">
+                    <div class="stat-value">12,547</div>
+                    <div class="stat-label">Discussion Threads</div>
+                </div>
+                
+                <div class="forum-stat">
+                    <div class="stat-value">48,236</div>
+                    <div class="stat-label">Total Replies</div>
+                </div>
+                
+                <div class="forum-stat">
+                    <div class="stat-value">127</div>
+                    <div class="stat-label">Online Now</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forum Layout -->
+    <section class="forum-layout container">
+        <!-- Sidebar -->
+        <div class="forum-sidebar">
+            <div class="sidebar-widget">
+                <h3 class="widget-title"><i class="fas fa-layer-group"></i> Categories</h3>
+                
+                <ul class="categories-list">
+                    <li class="category-item">
+                        <div class="category-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="category-info">
+                            <div class="category-name">Book Discussions</div>
+                            <div class="category-count">3,245 threads</div>
+                        </div>
+                    </li>
+                    
+                    <li class="category-item">
+                        <div class="category-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="category-info">
+                            <div class="category-name">PDF Generation</div>
+                            <div class="category-count">1,872 threads</div>
+                        </div>
+                    </li>
+                    
+                    <li class="category-item">
+                        <div class="category-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="category-info">
+                            <div class="category-name">Questions & Help</div>
+                            <div class="category-count">2,156 threads</div>
+                        </div>
+                    </li>
+                    
+                    <li class="category-item">
+                        <div class="category-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="category-info">
+                            <div class="category-name">Ideas & Suggestions</div>
+                            <div class="category-count">893 threads</div>
+                        </div>
+                    </li>
+                    
+                    <li class="category-item">
+                        <div class="category-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="category-info">
+                            <div class="category-name">Tutorials & Guides</div>
+                            <div class="category-count">1,024 threads</div>
+                        </div>
+                    </li>
+                    
+                    <li class="category-item">
+                        <div class="category-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div class="category-info">
+                            <div class="category-name">News & Updates</div>
+                            <div class="category-count">357 threads</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-widget">
+                <h3 class="widget-title"><i class="fas fa-users"></i> Active Users</h3>
+                
+                <div class="active-users">
+                    <div class="user-item">
+                        <div class="user-avatar">JD</div>
+                        <div>
+                            <div class="user-name">John Doe</div>
+                            <div class="user-role">Moderator</div>
+                        </div>
+                    </div>
+                    
+                    <div class="user-item">
+                        <div class="user-avatar">SM</div>
+                        <div>
+                            <div class="user-name">Sarah Miller</div>
+                            <div class="user-role">Publisher</div>
+                        </div>
+                    </div>
+                    
+                    <div class="user-item">
+                        <div class="user-avatar">MC</div>
+                        <div>
+                            <div class="user-name">Michael Chen</div>
+                            <div class="user-role">Developer</div>
+                        </div>
+                    </div>
+                    
+                    <div class="user-item">
+                        <div class="user-avatar">EW</div>
+                        <div>
+                            <div class="user-name">Emma Wilson</div>
+                            <div class="user-role">Content Creator</div>
+                        </div>
+                    </div>
+                    
+                    <div class="user-item">
+                        <div class="user-avatar">RJ</div>
+                        <div>
+                            <div class="user-name">Robert Johnson</div>
+                            <div class="user-role">Reader</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-widget">
+                <h3 class="widget-title"><i class="fas fa-chart-line"></i> Forum Statistics</h3>
+                
+                <div class="forum-stats">
+                    <div class="forum-stat">
+                        <div class="stat-value">12.5k</div>
+                        <div class="stat-label">Threads</div>
+                    </div>
+                    
+                    <div class="forum-stat">
+                        <div class="stat-value">48.2k</div>
+                        <div class="stat-label">Replies</div>
+                    </div>
+                    
+                    <div class="forum-stat">
+                        <div class="stat-value">5.9k</div>
+                        <div class="stat-label">Members</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="forum-content">
+            <div class="forum-actions">
+                <h2 class="forum-title">Recent Discussions</h2>
+                <button class="new-thread-btn">
+                    <i class="fas fa-plus"></i>
+                    New Thread
+                </button>
+            </div>
+            
+            <div class="thread-list">
+                <div class="thread-header">
+                    <div>Thread</div>
+                    <div>Replies</div>
+                    <div>Last Post</div>
+                </div>
+                
+                <div class="thread-item">
+                    <div class="thread-info">
+                        <div class="thread-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="thread-details">
+                            <h3><a href="#">Best books for learning machine learning in 2023</a></h3>
+                            <div class="thread-meta">
+                                <div class="thread-started">
+                                    <i class="fas fa-user"></i>
+                                    <span>By John Doe</span>
+                                </div>
+                                <div class="thread-started">
+                                    <i class="fas fa-clock"></i>
+                                    <span>2 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-activity">
+                        <div class="thread-replies">24 replies</div>
+                        <div class="thread-views">142 views</div>
+                    </div>
+                    
+                    <div class="thread-latest">
+                        <div class="latest-avatar">SM</div>
+                        <div class="latest-info">
+                            <div class="latest-user">Sarah Miller</div>
+                            <div class="latest-time">35 minutes ago</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="thread-item">
+                    <div class="thread-info">
+                        <div class="thread-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="thread-details">
+                            <h3><a href="#">How to generate academic papers with AI PDF generator</a></h3>
+                            <div class="thread-meta">
+                                <div class="thread-started">
+                                    <i class="fas fa-user"></i>
+                                    <span>By Emma Wilson</span>
+                                </div>
+                                <div class="thread-started">
+                                    <i class="fas fa-clock"></i>
+                                    <span>5 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-activity">
+                        <div class="thread-replies">18 replies</div>
+                        <div class="thread-views">97 views</div>
+                    </div>
+                    
+                    <div class="thread-latest">
+                        <div class="latest-avatar">MC</div>
+                        <div class="latest-info">
+                            <div class="latest-user">Michael Chen</div>
+                            <div class="latest-time">1 hour ago</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="thread-item">
+                    <div class="thread-info">
+                        <div class="thread-icon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="thread-details">
+                            <h3><a href="#">How to export generated PDFs to different formats?</a></h3>
+                            <div class="thread-meta">
+                                <div class="thread-started">
+                                    <i class="fas fa-user"></i>
+                                    <span>By Robert Johnson</span>
+                                </div>
+                                <div class="thread-started">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Yesterday</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-activity">
+                        <div class="thread-replies">7 replies</div>
+                        <div class="thread-views">63 views</div>
+                    </div>
+                    
+                    <div class="thread-latest">
+                        <div class="latest-avatar">JD</div>
+                        <div class="latest-info">
+                            <div class="latest-user">John Doe</div>
+                            <div class="latest-time">12 hours ago</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="thread-item">
+                    <div class="thread-info">
+                        <div class="thread-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="thread-details">
+                            <h3><a href="#">Feature request: Collaborative PDF editing</a></h3>
+                            <div class="thread-meta">
+                                <div class="thread-started">
+                                    <i class="fas fa-user"></i>
+                                    <span>By Sarah Miller</span>
+                                </div>
+                                <div class="thread-started">
+                                    <i class="fas fa-clock"></i>
+                                    <span>2 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-activity">
+                        <div class="thread-replies">32 replies</div>
+                        <div class="thread-views">218 views</div>
+                    </div>
+                    
+                    <div class="thread-latest">
+                        <div class="latest-avatar">EW</div>
+                        <div class="latest-info">
+                            <div class="latest-user">Emma Wilson</div>
+                            <div class="latest-time">Yesterday</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="thread-item">
+                    <div class="thread-info">
+                        <div class="thread-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="thread-details">
+                            <h3><a href="#">Tutorial: Creating research papers with proper citations</a></h3>
+                            <div class="thread-meta">
+                                <div class="thread-started">
+                                    <i class="fas fa-user"></i>
+                                    <span>By Michael Chen</span>
+                                </div>
+                                <div class="thread-started">
+                                    <i class="fas fa-clock"></i>
+                                    <span>3 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-activity">
+                        <div class="thread-replies">15 replies</div>
+                        <div class="thread-views">127 views</div>
+                    </div>
+                    
+                    <div class="thread-latest">
+                        <div class="latest-avatar">RJ</div>
+                        <div class="latest-info">
+                            <div class="latest-user">Robert Johnson</div>
+                            <div class="latest-time">1 day ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Popular Threads -->
+            <div class="popular-threads">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-fire"></i> Popular Threads</h2>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                
+                <div class="thread-grid">
+                    <div class="thread-card">
+                        <div class="card-header">
+                            <h3 class="card-title"><a href="#">The future of AI-generated content in education</a></h3>
+                            <div class="card-badge">Hot</div>
+                        </div>
+                        <p class="card-excerpt">Discussion about how AI-generated content is transforming educational materials and what we can expect in the coming years.</p>
+                        <div class="card-footer">
+                            <div class="card-meta">
+                                <div class="card-replies">
+                                    <i class="fas fa-comment"></i>
+                                    <span>47 replies</span>
+                                </div>
+                                <div class="card-replies">
+                                    <i class="fas fa-eye"></i>
+                                    <span>324 views</span>
+                                </div>
+                            </div>
+                            <div>Started by Emma Wilson</div>
+                        </div>
+                    </div>
+                    
+                    <div class="thread-card">
+                        <div class="card-header">
+                            <h3 class="card-title"><a href="#">Comparison of different AI writing assistants</a></h3>
+                            <div class="card-badge">Popular</div>
+                        </div>
+                        <p class="card-excerpt">Detailed comparison of various AI writing tools and their effectiveness for different types of content creation.</p>
+                        <div class="card-footer">
+                            <div class="card-meta">
+                                <div class="card-replies">
+                                    <i class="fas fa-comment"></i>
+                                    <span>38 replies</span>
+                                </div>
+                                <div class="card-replies">
+                                    <i class="fas fa-eye"></i>
+                                    <span>279 views</span>
+                                </div>
+                            </div>
+                            <div>Started by John Doe</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>E-LibGen</h3>
+                    <p>The ultimate full-stack e-library with AI PDF generation capabilities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/">Home</a></li>
+                        <li><a href="/e-lib-gen/pages/library.html">Library</a></li>
+                        <li><a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a></li>
+                        <li><a href="/e-lib-gen/pages/publishers.html">Publishers</a></li>
+                        <li><a href="/e-lib-gen/pages/about.html">About Us</a></li>
+                        <li><a href="/e-lib-gen/pages/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/help.html">Help Center</a></li>
+                        <li><a href="/e-lib-gen/pages/api.html">API Documentation</a></li>
+                        <li><a href="/e-lib-gen/pages/community.html">Community Forum</a></li>
+                        <li><a href="/e-lib-gen/pages/blog.html">Blog</a></li>
+                        <li><a href="/e-lib-gen/pages/tutorials.html">Tutorials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/privacy.html">Privacy Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/terms.html">Terms of Service</a></li>
+                        <li><a href="/e-lib-gen/pages/copyright.html">Copyright</a></li>
+                        <li><a href="/e-lib-gen/pages/cookies.html">Cookies Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/gdpr.html">GDPR Compliance</a></li>
+                        <li><a href="/e-lib-gen/pages/dmca.html">DMCA Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 E-LibGen. Built with Next.js, TypeScript, and Tailwind CSS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // New thread button functionality
+            const newThreadBtn = document.querySelector('.new-thread-btn');
+            
+            newThreadBtn.addEventListener('click', function() {
+                alert('New thread form would open here. In a real application, this would allow users to create a new discussion thread.');
+            });
+            
+            // Simulate active users status
+            const userItems = document.querySelectorAll('.user-item');
+            
+            userItems.forEach(user => {
+                // Add random activity status
+                const isOnline = Math.random() > 0.3;
+                if (isOnline) {
+                    const statusIndicator = document.createElement('div');
+                    statusIndicator.style.width = '10px';
+                    statusIndicator.style.height = '10px';
+                    statusIndicator.style.backgroundColor = '#10b981';
+                    statusIndicator.style.borderRadius = '50%';
+                    statusIndicator.style.position = 'absolute';
+                    statusIndicator.style.bottom = '0';
+                    statusIndicator.style.right = '0';
+                    statusIndicator.style.border = '2px solid white';
+                    
+                    const avatar = user.querySelector('.user-avatar');
+                    avatar.style.position = 'relative';
+                    avatar.appendChild(statusIndicator);
+                }
+            });
+            
+            // Category click functionality
+            const categoryItems = document.querySelectorAll('.category-item');
+            
+            categoryItems.forEach(category => {
+                category.addEventListener('click', function() {
+                    const categoryName = this.querySelector('.category-name').textContent;
+                    alert(`Viewing threads in: ${categoryName}`);
+                });
+            });
+            
+            // Simulate thread interactions
+            const threadItems = document.querySelectorAll('.thread-item, .thread-card');
+            
+            threadItems.forEach(thread => {
+                thread.addEventListener('click', function(e) {
+                    if (e.target.tagName !== 'A') {
+                        const threadTitle = this.querySelector('h3 a').textContent;
+                        alert(`Viewing thread: ${threadTitle}`);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

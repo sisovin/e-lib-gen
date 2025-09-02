@@ -1,0 +1,62 @@
+# Operating System
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDEs / editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.sw?
+*~
+*.swp
+*.swo
+
+# PHP / Composer
+/vendor/
+composer.lock
+composer.phar
+.phpunit.result.cache
+phpunit.xml.cache
+
+# Environment / secrets
+.env
+.env.*.local
+.env.local
+.env.testing
+.env.backup
+
+# XAMPP / server-specific
+*.log
+xampp-control.log
+
+# Node / frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log
+dist/
+build/
+public/build/
+
+# Caches, temp files, coverage
+/cache/
+tmp/
+temp/
+storage/*.key
+coverage/
+coverage-html/
+
+# Assets/build artifacts
+*.map
+*.min.js
+*.min.css
+
+# Misc
+.Dockerfile*
+docker-compose*.yml
+.idea/
+*.seed

@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorials - E-Library & AI PDF Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        /* Tutorials Hero */
+        .tutorials-hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+        }
+
+        .tutorials-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .tutorials-hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 30px;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Tutorials Layout */
+        .tutorials-layout {
+            display: flex;
+            gap: 40px;
+            padding: 60px 0;
+        }
+
+        /* Main Content */
+        .tutorials-content {
+            flex: 1;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .view-all:hover {
+            text-decoration: underline;
+        }
+
+        /* Filters */
+        .tutorials-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 30px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .filter-btn:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Tutorials Grid */
+        .tutorials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .tutorial-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .tutorial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tutorial-image {
+            height: 180px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 2rem;
+        }
+
+        .difficulty-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .difficulty-beginner {
+            background: var(--accent);
+            color: white;
+        }
+
+        .difficulty-intermediate {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .difficulty-advanced {
+            background: #ef4444;
+            color: white;
+        }
+
+        .tutorial-body {
+            padding: 25px;
+        }
+
+        .tutorial-category {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .tutorial-body h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .tutorial-body h3 a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .tutorial-body h3 a:hover {
+            color: var(--primary);
+        }
+
+        .tutorial-excerpt {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .tutorial-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .tutorial-duration {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .progress-container {
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: var(--gray);
+            text-align: right;
+        }
+
+        .tutorial-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .start-tutorial {
+            padding: 8px 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .start-tutorial:hover {
+            background: var(--primary-dark);
+        }
+
+        .bookmark-btn {
+            width: 36px;
+            height: 36px;
+            background: #f8fafc;
+            border: 1px solid var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .bookmark-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Learning Paths */
+        .learning-paths {
+            margin-bottom: 50px;
+        }
+
+        .paths-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .path-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .path-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .path-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .path-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .path-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .path-description {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .path-stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .path-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .path-progress {
+            margin-bottom: 20px;
+        }
+
+        .path-action {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .path-action:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Sidebar */
+        .tutorials-sidebar {
+            width: 350px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-widget {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .widget-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .widget-title i {
+            color: var(--primary);
+        }
+
+        /* Progress Widget */
+        .progress-widget {
+            text-align: center;
+        }
+
+        .progress-circle {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: #e5e7eb;
+            stroke-width: 6;
+        }
+
+        .circle-progress {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 6;
+            stroke-linecap: round;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+            transition: stroke-dashoffset 0.3s;
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .progress-label {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .progress-stat {
+            text-align: center;
+        }
+
+        .progress-stat-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .progress-stat-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Categories Widget */
+        .categories-list {
+            list-style: none;
+        }
+
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .category-item:last-child {
+            border-bottom: none;
+        }
+
+        .category-name {
+            color: var(--dark);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .category-name:hover {
+            color: var(--primary);
+        }
+
+        .category-count {
+            background: #f8fafc;
+            color: var(--gray);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        /* Recent Tutorials Widget */
+        .recent-tutorials {
+            list-style: none;
+        }
+
+        .recent-tutorial {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .recent-tutorial:last-child {
+            border-bottom: none;
+        }
+
+        .recent-tutorial-image {
+            width: 80px;
+            height: 60px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+
+        .recent-tutorial-content h4 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .recent-tutorial-content h4 a {
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .recent-tutorial-content h4 a:hover {
+            color: var(--primary);
+        }
+
+        .recent-tutorial-meta {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .tutorials-layout {
+                flex-direction: column;
+            }
+
+            .tutorials-sidebar {
+                width: 100%;
+            }
+
+            .tutorials-grid,
+            .paths-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tutorials-filters {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .tutorials-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .path-stats,
+            .progress-stats {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .tutorial-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="/e-lib-gen/" class="logo">
+                <i class="fas fa-book-open"></i>
+                E-LibGen
+            </a>
+
+            <nav class="nav-links">
+                <a href="/e-lib-gen/">Home</a>
+                <a href="/e-lib-gen/pages/library.html">Library</a>
+                <a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a>
+                <a href="/e-lib-gen/pages/publishers.html">Publishers</a>
+                <a href="/e-lib-gen/pages/about.html">About</a>
+                <a href="/e-lib-gen/pages/contact.html">Contact</a>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="/e-lib-gen/pages/signin.html" class="btn btn-outline">Sign In</a>
+                <a href="/e-lib-gen/pages/signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tutorials Hero -->
+    <section class="tutorials-hero">
+        <div class="container">
+            <h1>Learn & Master E-LibGen</h1>
+            <p>Comprehensive tutorials and guides to help you get the most out of our e-library platform and AI PDF
+                generation tools.</p>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="stat-value">120+</div>
+                    <div class="stat-label">Tutorials</div>
+                </div>
+
+                <div class="hero-stat">
+                    <div class="stat-value">15</div>
+                    <div class="stat-label">Learning Paths</div>
+                </div>
+
+                <div class="hero-stat">
+                    <div class="stat-value">5,892</div>
+                    <div class="stat-label">Active Learners</div>
+                </div>
+
+                <div class="hero-stat">
+                    <div class="stat-value">98%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutorials Layout -->
+    <div class="container tutorials-layout">
+        <!-- Main Content -->
+        <div class="tutorials-content">
+            <!-- Filters -->
+            <div class="tutorials-filters">
+                <button class="filter-btn active">
+                    <i class="fas fa-th"></i>
+                    <span>All Tutorials</span>
+                </button>
+                <button class="filter-btn">
+                    <i class="fas fa-book"></i>
+                    <span>Library</span>
+                </button>
+                <button class="filter-btn">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>PDF Generation</span>
+                </button>
+                <button class="filter-btn">
+                    <i class="fas fa-users"></i>
+                    <span>Publishing</span>
+                </button>
+                <button class="filter-btn">
+                    <i class="fas fa-cog"></i>
+                    <span>Advanced Features</span>
+                </button>
+            </div>
+
+            <!-- Featured Tutorials -->
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-star"></i> Featured Tutorials</h2>
+                <a href="#" class="view-all">View All</a>
+            </div>
+
+            <div class="tutorials-grid">
+                <!-- Tutorial 1 -->
+                <div class="tutorial-card">
+                    <div class="tutorial-image">
+                        <i class="fas fa-file-pdf"></i>
+                        <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                    </div>
+                    <div class="tutorial-body">
+                        <span class="tutorial-category">PDF Generation</span>
+                        <h3><a href="#">Getting Started with AI PDF Generation</a></h3>
+                        <p class="tutorial-excerpt">Learn how to create your first AI-generated PDF document with
+                            step-by-step instructions and best practices.</p>
+
+                        <div class="tutorial-meta">
+                            <div class="tutorial-duration">
+                                <i class="far fa-clock"></i>
+                                <span>25 min</span>
+                            </div>
+                            <div class="tutorial-lessons">
+                                <i class="far fa-list-alt"></i>
+                                <span>8 lessons</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 30%"></div>
+                        </div>
+                        <div class="progress-text">30% completed</div>
+
+                        <div class="tutorial-footer">
+                            <button class="start-tutorial">
+                                <i class="fas fa-play"></i>
+                                Continue
+                            </button>
+                            <button class="bookmark-btn">
+                                <i class="far fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tutorial 2 -->
+                <div class="tutorial-card">
+                    <div class="tutorial-image">
+                        <i class="fas fa-book"></i>
+                        <span class="difficulty-badge difficulty-intermediate">Intermediate</span>
+                    </div>
+                    <div class="tutorial-body">
+                        <span class="tutorial-category">Library</span>
+                        <h3><a href="#">Advanced Search Techniques</a></h3>
+                        <p class="tutorial-excerpt">Master the advanced search features to quickly find exactly what
+                            you're looking for in our extensive library.</p>
+
+                        <div class="tutorial-meta">
+                            <div class="tutorial-duration">
+                                <i class="far fa-clock"></i>
+                                <span>45 min</span>
+                            </div>
+                            <div class="tutorial-lessons">
+                                <i class="far fa-list-alt"></i>
+                                <span>12 lessons</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-text">Not started</div>
+
+                        <div class="tutorial-footer">
+                            <button class="start-tutorial">
+                                <i class="fas fa-play"></i>
+                                Start Learning
+                            </button>
+                            <button class="bookmark-btn">
+                                <i class="far fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tutorial 3 -->
+                <div class="tutorial-card">
+                    <div class="tutorial-image">
+                        <i class="fas fa-download"></i>
+                        <span class="difficulty-badge difficulty-beginner">Beginner</span>
+                    </div>
+                    <div class="tutorial-body">
+                        <span class="tutorial-category">Library</span>
+                        <h3><a href="#">Downloading and Organizing Books</a></h3>
+                        <p class="tutorial-excerpt">Learn how to download books for offline reading and organize your
+                            personal library with custom collections.</p>
+
+                        <div class="tutorial-meta">
+                            <div class="tutorial-duration">
+                                <i class="far fa-clock"></i>
+                                <span>20 min</span>
+                            </div>
+                            <div class="tutorial-lessons">
+                                <i class="far fa-list-alt"></i>
+                                <span>6 lessons</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 100%"></div>
+                        </div>
+                        <div class="progress-text">Completed</div>
+
+                        <div class="tutorial-footer">
+                            <button class="start-tutorial">
+                                <i class="fas fa-redo"></i>
+                                Review
+                            </button>
+                            <button class="bookmark-btn">
+                                <i class="fas fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tutorial 4 -->
+                <div class="tutorial-card">
+                    <div class="tutorial-image">
+                        <i class="fas fa-robot"></i>
+                        <span class="difficulty-badge difficulty-advanced">Advanced</span>
+                    </div>
+                    <div class="tutorial-body">
+                        <span class="tutorial-category">PDF Generation</span>
+                        <h3><a href="#">Customizing AI Output with Advanced Prompts</a></h3>
+                        <p class="tutorial-excerpt">Learn advanced techniques for crafting prompts that generate exactly
+                            the content you need with the desired style and structure.</p>
+
+                        <div class="tutorial-meta">
+                            <div class="tutorial-duration">
+                                <i class="far fa-clock"></i>
+                                <span>60 min</span>
+                            </div>
+                            <div class="tutorial-lessons">
+                                <i class="far fa-list-alt"></i>
+                                <span>15 lessons</span>
+                            </div>
+                        </div>
+
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: 75%"></div>
+                        </div>
+                        <div class="progress-text">75% completed</div>
+
+                        <div class="tutorial-footer">
+                            <button class="start-tutorial">
+                                <i class="fas fa-play"></i>
+                                Continue
+                            </button>
+                            <button class="bookmark-btn">
+                                <i class="fas fa-bookmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Paths -->
+            <div class="learning-paths">
+                <div class="section-header">
+                    <h2 class="section-title"><i class="fas fa-road"></i> Learning Paths</h2>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+
+                <div class="paths-grid">
+                    <!-- Path 1 -->
+                    <div class="path-card">
+                        <div class="path-header">
+                            <div class="path-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div>
+                                <h3 class="path-title">Become a PDF Expert</h3>
+                                <div class="path-difficulty difficulty-intermediate">Intermediate</div>
+                            </div>
+                        </div>
+                        <p class="path-description">Master all aspects of AI PDF generation, from basic creation to
+                            advanced customization and automation.</p>
+
+                        <div class="path-stats">
+                            <div class="path-stat">
+                                <span class="stat-number">8</span>
+                                <span class="stat-label">Tutorials</span>
+                            </div>
+                            <div class="path-stat">
+                                <span class="stat-number">5h 30m</span>
+                                <span class="stat-label">Duration</span>
+                            </div>
+                            <div class="path-stat">
+                                <span class="stat-number">72%</span>
+                                <span class="stat-label">Completed</span>
+                            </div>
+                        </div>
+
+                        <div class="path-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 72%"></div>
+                            </div>
+                        </div>
+
+                        <button class="path-action">
+                            <i class="fas fa-play"></i>
+                            Continue Path
+                        </button>
+                    </div>
+
+                    <!-- Path 2 -->
+                    <div class="path-card">
+                        <div class="path-header">
+                            <div class="path-icon">
+                                <i class="fas fa-book-reader"></i>
+                            </div>
+                            <div>
+                                <h3 class="path-title">Library Power User</h3>
+                                <div class="path-difficulty difficulty-beginner">Beginner</div>
+                            </div>
+                        </div>
+                        <p class="path-description">Learn how to efficiently navigate, search, and manage content in our
+                            extensive digital library.</p>
+
+                        <div class="path-stats">
+                            <div class="path-stat">
+                                <span class="stat-number">6</span>
+                                <span class="stat-label">Tutorials</span>
+                            </div>
+                            <div class="path-stat">
+                                <span class="stat-number">3h 15m</span>
+                                <span class="stat-label">Duration</span>
+                            </div>
+                            <div class="path-stat">
+                                <span class="stat-number">25%</span>
+                                <span class="stat-label">Completed</span>
+                            </div>
+                        </div>
+
+                        <div class="path-progress">
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: 25%"></div>
+                            </div>
+                        </div>
+
+                        <button class="path-action">
+                            <i class="fas fa-play"></i>
+                            Continue Path
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="tutorials-sidebar">
+            <!-- Progress Widget -->
+            <div class="sidebar-widget progress-widget">
+                <h3 class="widget-title"><i class="fas fa-trophy"></i> My Learning Progress</h3>
+
+                <div class="progress-circle">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg" d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        <path class="circle-progress" d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="65, 100" />
+                    </svg>
+                    <div class="progress-text">65%</div>
+                </div>
+
+                <div class="progress-label">Overall Completion</div>
+
+                <div class="progress-stats">
+                    <div class="progress-stat">
+                        <div class="progress-stat-number">12</div>
+                        <div class="progress-stat-label">Completed</div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="progress-stat-number">7</div>
+                        <div class="progress-stat-label">In Progress</div>
+                    </div>
+                    <div class="progress-stat">
+                        <div class="progress-stat-number">24</div>
+                        <div class="progress-stat-label">Hours Spent</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title"><i class="fas fa-folder"></i> Categories</h3>
+                <ul class="categories-list">
+                    <li class="category-item">
+                        <a href="#" class="category-name">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>PDF Generation</span>
+                        </a>
+                        <span class="category-count">24</span>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-name">
+                            <i class="fas fa-book"></i>
+                            <span>Library</span>
+                        </a>
+                        <span class="category-count">18</span>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-name">
+                            <i class="fas fa-users"></i>
+                            <span>Publishing</span>
+                        </a>
+                        <span class="category-count">12</span>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-name">
+                            <i class="fas fa-cog"></i>
+                            <span>Advanced Features</span>
+                        </a>
+                        <span class="category-count">9</span>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-name">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Mobile App</span>
+                        </a>
+                        <span class="category-count">7</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Recent Tutorials Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title"><i class="fas fa-history"></i> Recently Viewed</h3>
+                <ul class="recent-tutorials">
+                    <li class="recent-tutorial">
+                        <div class="recent-tutorial-image">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="recent-tutorial-content">
+                            <h4><a href="#">Advanced PDF Customization</a></h4>
+                            <div class="recent-tutorial-meta">2 hours ago</div>
+                        </div>
+                    </li>
+                    <li class="recent-tutorial">
+                        <div class="recent-tutorial-image">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="recent-tutorial-content">
+                            <h4><a href="#">Mastering Search Filters</a></h4>
+                            <div class="recent-tutorial-meta">1 day ago</div>
+                        </div>
+                    </li>
+                    <li class="recent-tutorial">
+                        <div class="recent-tutorial-image">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div class="recent-tutorial-content">
+                            <h4><a href="#">Offline Reading Guide</a></h4>
+                            <div class="recent-tutorial-meta">2 days ago</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>E-LibGen</h3>
+                    <p>The ultimate full-stack e-library with AI PDF generation capabilities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/">Home</a></li>
+                        <li><a href="/e-lib-gen/pages/library.html">Library</a></li>
+                        <li><a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a></li>
+                        <li><a href="/e-lib-gen/pages/publishers.html">Publishers</a></li>
+                        <li><a href="/e-lib-gen/pages/about.html">About Us</a></li>
+                        <li><a href="/e-lib-gen/pages/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/help.html">Help Center</a></li>
+                        <li><a href="/e-lib-gen/pages/api.html">API Documentation</a></li>
+                        <li><a href="/e-lib-gen/pages/community.html">Community Forum</a></li>
+                        <li><a href="/e-lib-gen/pages/blog.html">Blog</a></li>
+                        <li><a href="/e-lib-gen/pages/tutorials.html">Tutorials</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/privacy.html">Privacy Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/terms.html">Terms of Service</a></li>
+                        <li><a href="/e-lib-gen/pages/copyright.html">Copyright</a></li>
+                        <li><a href="/e-lib-gen/pages/cookies.html">Cookies Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/gdpr.html">GDPR Compliance</a></li>
+                        <li><a href="/e-lib-gen/pages/dmca.html">DMCA Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 E-LibGen. Built with Next.js, TypeScript, and Tailwind CSS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Filter functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const filter = this.querySelector('span').textContent;
+                    alert(`Filtering tutorials by: ${filter}`);
+                });
+            });
+
+            // Tutorial card interactions
+            const tutorialCards = document.querySelectorAll('.tutorial-card');
+
+            tutorialCards.forEach(card => {
+                const startButton = card.querySelector('.start-tutorial');
+                const bookmarkButton = card.querySelector('.bookmark-btn');
+
+                startButton.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const tutorialTitle = card.querySelector('h3 a').textContent;
+                    alert(`Starting tutorial: ${tutorialTitle}`);
+                });
+
+                bookmarkButton.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const icon = this.querySelector('i');
+
+                    if (icon.classList.contains('far')) {
+                        icon.classList.remove('far');
+                        icon.classList.add('fas');
+                        alert('Tutorial bookmarked!');
+                    } else {
+                        icon.classList.remove('fas');
+                        icon.classList.add('far');
+                        alert('Bookmark removed!');
+                    }
+                });
+
+                card.addEventListener('click', function () {
+                    const tutorialTitle = card.querySelector('h3 a').textContent;
+                    alert(`Viewing details for: ${tutorialTitle}`);
+                });
+            });
+
+            // Learning path interactions
+            const pathActions = document.querySelectorAll('.path-action');
+
+            pathActions.forEach(action => {
+                action.addEventListener('click', function () {
+                    const pathTitle = this.closest('.path-card').querySelector('.path-title').textContent;
+                    alert(`Continuing learning path: ${pathTitle}`);
+                });
+            });
+
+            // Category filtering
+            const categoryItems = document.querySelectorAll('.category-item');
+
+            categoryItems.forEach(item => {
+                item.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const categoryName = this.querySelector('.category-name span').textContent;
+                    alert(`Filtering by category: ${categoryName}`);
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

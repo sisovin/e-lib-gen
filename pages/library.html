@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library - E-Library & AI PDF Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Library Hero */
+        .library-hero {
+            padding: 40px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        
+        .library-hero-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .hero-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Library Tools */
+        .library-tools {
+            padding: 30px 0;
+            background: white;
+        }
+        
+        .tools-container {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .search-bar {
+            flex: 1;
+            position: relative;
+        }
+        
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .filter-btn {
+            padding: 15px 20px;
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .view-options {
+            display: flex;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .view-option {
+            padding: 15px;
+            background: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .view-option.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .view-option:not(.active):hover {
+            background: var(--light);
+        }
+        
+        /* Filters Panel */
+        .filters-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .filters-panel.active {
+            display: block;
+        }
+        
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .filters-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .close-filters {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .filter-group {
+            margin-bottom: 15px;
+        }
+        
+        .filter-group h4 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-option input {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .filter-option label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .filter-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        /* Books Grid */
+        .books-section {
+            padding: 30px 0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .sort-select {
+            padding: 10px 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        
+        .book-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-cover {
+            height: 200px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            position: relative;
+        }
+        
+        .book-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .book-cover i {
+            font-size: 3rem;
+        }
+        
+        .book-details {
+            padding: 20px;
+        }
+        
+        .book-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+            font-weight: 600;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .book-author {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .book-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .book-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #f59e0b;
+        }
+        
+        .book-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .btn-read {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-read:hover {
+            background: var(--primary-dark);
+        }
+        
+        .btn-download {
+            background: transparent;
+            border: 1px solid var(--light-gray);
+            color: var(--gray);
+        }
+        
+        .btn-download:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+            gap: 10px;
+        }
+        
+        .pagination-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .pagination-item.page {
+            background: white;
+            color: var(--dark);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .pagination-item.page.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .pagination-item.page:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .pagination-item.control {
+            background: var(--light);
+            color: var(--gray);
+        }
+        
+        .pagination-item.control:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .books-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .filters-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .library-hero-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .hero-stats {
+                width: 100%;
+            }
+            
+            .tools-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .view-options {
+                align-self: center;
+            }
+            
+            .books-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="/e-lib-gen/" class="logo">
+                <i class="fas fa-book-open"></i>
+                E-LibGen
+            </a>
+            
+            <nav class="nav-links">
+                <a href="/e-lib-gen/">Home</a>
+                <a href="/e-lib-gen/pages/library.html" class="active">Library</a>
+                <a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a>
+                <a href="/e-lib-gen/pages/publishers.html">Publishers</a>
+                <a href="/e-lib-gen/pages/about.html">About</a>
+                <a href="/e-lib-gen/pages/contact.html">Contact</a>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="/e-lib-gen/pages/signin.html" class="btn btn-outline">Sign In</a>
+                <a href="/e-lib-gen/pages/signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Library Hero -->
+    <section class="library-hero">
+        <div class="container">
+            <div class="library-hero-content">
+                <div class="hero-text">
+                    <h1>Digital Library Collection</h1>
+                    <p>Explore our vast collection of books, research papers, and educational resources. Find exactly what you need with our advanced search and filtering tools.</p>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">10,258</div>
+                        <div class="stat-label">Books Available</div>
+                    </div>
+                    
+                    <div class="stat">
+                        <div class="stat-value">2,147</div>
+                        <div class="stat-label">Research Papers</div>
+                    </div>
+                    
+                    <div class="stat">
+                        <div class="stat-value">5,892</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Library Tools -->
+    <section class="library-tools">
+        <div class="container">
+            <div class="tools-container">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search by title, author, or keyword...">
+                </div>
+                
+                <button class="filter-btn" id="filter-toggle">
+                    <i class="fas fa-filter"></i>
+                    Filters
+                </button>
+                
+                <div class="view-options">
+                    <button class="view-option active">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-option">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filters Panel -->
+    <section class="filters-panel" id="filters-panel">
+        <div class="container">
+            <div class="filters-header">
+                <h3 class="filters-title">Filter Resources</h3>
+                <button class="close-filters" id="close-filters">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <h4>Categories</h4>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="cat-technology">
+                            <label for="cat-technology">Technology</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="cat-science">
+                            <label for="cat-science">Science</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="cat-literature">
+                            <label for="cat-literature">Literature</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="cat-history">
+                            <label for="cat-history">History</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h4>Content Type</h4>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-book">
+                            <label for="type-book">Books</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-research">
+                            <label for="type-research">Research Papers</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-guide">
+                            <label for="type-guide">Guides & Tutorials</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="type-article">
+                            <label for="type-article">Articles</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h4>Publication Year</h4>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="year-2023">
+                            <label for="year-2023">2023</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="year-2022">
+                            <label for="year-2022">2022</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="year-2021">
+                            <label for="year-2021">2021</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="year-older">
+                            <label for="year-older">2020 & Older</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <h4>Language</h4>
+                    <div class="filter-options">
+                        <div class="filter-option">
+                            <input type="checkbox" id="lang-english">
+                            <label for="lang-english">English</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="lang-spanish">
+                            <label for="lang-spanish">Spanish</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="lang-french">
+                            <label for="lang-french">French</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="lang-german">
+                            <label for="lang-german">German</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="filter-actions">
+                <button class="btn btn-outline">Reset Filters</button>
+                <button class="btn btn-primary">Apply Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section class="books-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">All Resources</h2>
+                <select class="sort-select">
+                    <option>Sort by: Newest First</option>
+                    <option>Sort by: Oldest First</option>
+                    <option>Sort by: Title A-Z</option>
+                    <option>Sort by: Title Z-A</option>
+                    <option>Sort by: Most Popular</option>
+                </select>
+            </div>
+            
+            <div class="books-grid">
+                <!-- Book 1 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-book"></i>
+                        <div class="book-badge">New</div>
+                    </div>
+                    <div class="book-details">
+                        <h3 class="book-title">Advanced JavaScript Programming</h3>
+                        <p class="book-author">By Sarah Johnson</p>
+                        <div class="book-meta">
+                            <span>2023</span>
+                            <div class="book-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="#" class="action-btn btn-read">Read Now</a>
+                            <a href="#" class="action-btn btn-download">Download</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 2 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="book-details">
+                        <h3 class="book-title">Machine Learning Fundamentals</h3>
+                        <p class="book-author">By Michael Chen</p>
+                        <div class="book-meta">
+                            <span>2022</span>
+                            <div class="book-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="#" class="action-btn btn-read">Read Now</a>
+                            <a href="#" class="action-btn btn-download">Download</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 3 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-file-pdf"></i>
+                        <div class="book-badge">Research</div>
+                    </div>
+                    <div class="book-details">
+                        <h3 class="book-title">AI in Modern Healthcare Systems</h3>
+                        <p class="book-author">By Dr. Emily Wilson</p>
+                        <div class="book-meta">
+                            <span>2023</span>
+                            <div class="book-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="#" class="action-btn btn-read">Read Now</a>
+                            <a href="#" class="action-btn btn-download">Download</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 4 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="book-details">
+                        <h3 class="book-title">Cloud Computing Infrastructure</h3>
+                        <p class="book-author">By Robert Williams</p>
+                        <div class="book-meta">
+                            <span>2021</span>
+                            <div class="book-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.5</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="#" class="action-btn btn-read">Read Now</a>
+                            <a href="#" class="action-btn btn-download">Download</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 5 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="book-details">
+                        <h3 class="book-title">Data Structures and Algorithms</h3>
+                        <p class="book-author">By James Anderson</p>
+                        <div class="book-meta">
+                            <span>2020</span>
+                            <div class="book-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.6</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="#" class="action-btn btn-read">Read Now</a>
+                            <a href="#" class="action-btn btn-download">Download</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 6 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-file-pdf"></i>
+                        <div class="book-badge">Guide</div>
+                    </div>
+                    <div class="book-details">
+                        <h3 class="book-title">Web Development Best Practices</h3>
+                        <p class="book-author">By TechPress Editorial</p>
+                        <div class="book-meta">
+                            <span>2023</span>
+                            <div class="book-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="#" class="action-btn btn-read">Read Now</a>
+                            <a href="#" class="action-btn btn-download">Download</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 7 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="book-details">
+                        <h3 class="book-title">Python for Data Science</h3>
+                        <p class="book-author">By Jennifer Lopez</p>
+                        <div class="book-meta">
+                            <span>2022</span>
+                            <div class="book-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="#" class="action-btn btn-read">Read Now</a>
+                            <a href="#" class="action-btn btn-download">Download</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Book 8 -->
+                <div class="book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-book"></i>
+                        <div class="book-badge">Bestseller</div>
+                    </div>
+                    <div class="book-details">
+                        <h3 class="book-title">UX/UI Design Principles</h3>
+                        <p class="book-author">By Olivia Martinez</p>
+                        <div class="book-meta">
+                            <span>2023</span>
+                            <div class="book-rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                        <div class="book-actions">
+                            <a href="#" class="action-btn btn-read">Read Now</a>
+                            <a href="#" class="action-btn btn-download">Download</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <div class="pagination-item control">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="pagination-item page active">1</div>
+                <div class="pagination-item page">2</div>
+                <div class="pagination-item page">3</div>
+                <div class="pagination-item page">4</div>
+                <div class="pagination-item control">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>E-LibGen</h3>
+                    <p>The ultimate full-stack e-library with AI PDF generation capabilities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="/e-lib-gen/">Home</a></li>
+                    <li><a href="/e-lib-gen/pages/library.html">Library</a></li>
+                    <li><a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a></li>
+                    <li><a href="/e-lib-gen/pages/publishers.html">Publishers</a></li>
+                    <li><a href="/e-lib-gen/pages/about.html">About Us</a></li>
+                    <li><a href="/e-lib-gen/pages/contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="/e-lib-gen/pages/help.html">Help Center</a></li>
+                    <li><a href="/e-lib-gen/pages/api.html">API Documentation</a></li>
+                    <li><a href="/e-lib-gen/pages/community.html">Community Forum</a></li>
+                    <li><a href="/e-lib-gen/pages/blog.html">Blog</a></li>
+                    <li><a href="/e-lib-gen/pages/tutorials.html">Tutorials</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="/e-lib-gen/pages/privacy.html">Privacy Policy</a></li>
+                    <li><a href="/e-lib-gen/pages/terms.html">Terms of Service</a></li>
+                    <li><a href="/e-lib-gen/pages/copyright.html">Copyright</a></li>
+                    <li><a href="/e-lib-gen/pages/cookies.html">Cookies Policy</a></li>
+                    <li><a href="/e-lib-gen/pages/gdpr.html">GDPR Compliance</a></li>
+                    <li><a href="/e-lib-gen/pages/dmca.html">DMCA Policy</a></li>
+                </ul>
+            </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 E-LibGen. Built with Next.js, TypeScript, and Tailwind CSS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Toggle filters panel
+            const filterToggle = document.getElementById('filter-toggle');
+            const filtersPanel = document.getElementById('filters-panel');
+            const closeFilters = document.getElementById('close-filters');
+            
+            filterToggle.addEventListener('click', function() {
+                filtersPanel.classList.toggle('active');
+            });
+            
+            closeFilters.addEventListener('click', function() {
+                filtersPanel.classList.remove('active');
+            });
+            
+            // View options toggle
+            const viewOptions = document.querySelectorAll('.view-option');
+            
+            viewOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    viewOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Pagination
+            const paginationItems = document.querySelectorAll('.pagination-item.page');
+            
+            paginationItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    paginationItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Simulate search functionality
+            const searchInput = document.querySelector('.search-bar input');
+            
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    alert(`Searching for: "${this.value}"`);
+                    this.value = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

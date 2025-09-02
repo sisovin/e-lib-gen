@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - E-Library & AI PDF Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* Blog Hero */
+        .blog-hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+        }
+        
+        .blog-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .blog-hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .blog-search {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .blog-search i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+        
+        .blog-search input {
+            width: 100%;
+            padding: 18px 20px 18px 50px;
+            border: 1px solid var(--light-gray);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .blog-search input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        /* Blog Layout */
+        .blog-layout {
+            display: flex;
+            gap: 40px;
+            padding: 60px 0;
+        }
+        
+        /* Main Content */
+        .blog-content {
+            flex: 1;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+        }
+        
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .view-all:hover {
+            text-decoration: underline;
+        }
+        
+        /* Featured Post */
+        .featured-post {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+        
+        .featured-image {
+            height: 400px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 1.5rem;
+        }
+        
+        .featured-content {
+            padding: 30px;
+        }
+        
+        .post-category {
+            display: inline-block;
+            padding: 6px 12px;
+            background: var(--primary);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .featured-content h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .featured-content h2 a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .featured-content h2 a:hover {
+            color: var(--primary);
+        }
+        
+        .post-excerpt {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .post-author {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        /* Posts Grid */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .post-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .post-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .post-image {
+            height: 200px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+        
+        .post-body {
+            padding: 25px;
+        }
+        
+        .post-body h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+        
+        .post-body h3 a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        .post-body h3 a:hover {
+            color: var(--primary);
+        }
+        
+        .post-excerpt-sm {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .read-more:hover {
+            text-decoration: underline;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .newsletter h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .newsletter p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px 0 0 8px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .newsletter-btn {
+            padding: 15px 25px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .newsletter-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+        
+        .pagination-item {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .pagination-item.page {
+            background: white;
+            color: var(--dark);
+            border: 1px solid var(--light-gray);
+        }
+        
+        .pagination-item.page.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .pagination-item.page:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .pagination-item.control {
+            background: var(--light);
+            color: var(--gray);
+        }
+        
+        .pagination-item.control:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Sidebar */
+        .blog-sidebar {
+            width: 350px;
+            flex-shrink: 0;
+        }
+        
+        .sidebar-widget {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .widget-title {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .widget-title i {
+            color: var(--primary);
+        }
+        
+        /* About Widget */
+        .about-widget p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #f8fafc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Categories Widget */
+        .categories-list {
+            list-style: none;
+        }
+        
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .category-item:last-child {
+            border-bottom: none;
+        }
+        
+        .category-name {
+            color: var(--dark);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .category-name:hover {
+            color: var(--primary);
+        }
+        
+        .category-count {
+            background: #f8fafc;
+            color: var(--gray);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        /* Popular Posts Widget */
+        .popular-posts {
+            list-style: none;
+        }
+        
+        .popular-post {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .popular-post:last-child {
+            border-bottom: none;
+        }
+        
+        .popular-post-image {
+            width: 80px;
+            height: 60px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+        
+        .popular-post-content h4 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+        
+        .popular-post-content h4 a {
+            color: var(--dark);
+            text-decoration: none;
+        }
+        
+        .popular-post-content h4 a:hover {
+            color: var(--primary);
+        }
+        
+        .popular-post-meta {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        /* Tags Widget */
+        .tags-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            padding: 6px 12px;
+            background: #f8fafc;
+            color: var(--gray);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .tag:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .footer-social a:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .blog-layout {
+                flex-direction: column;
+            }
+            
+            .blog-sidebar {
+                width: 100%;
+            }
+            
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 8px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-btn {
+                border-radius: 8px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .blog-hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-image {
+                height: 250px;
+            }
+            
+            .featured-content h2 {
+                font-size: 1.6rem;
+            }
+            
+            .post-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="/e-lib-gen/" class="logo">
+                <i class="fas fa-book-open"></i>
+                E-LibGen
+            </a>
+            
+            <nav class="nav-links">
+                <a href="/e-lib-gen/">Home</a>
+                <a href="/e-lib-gen/pages/library.html">Library</a>
+                <a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a>
+                <a href="/e-lib-gen/pages/publishers.html">Publishers</a>
+                <a href="/e-lib-gen/pages/about.html" class="active">About</a>
+                <a href="/e-lib-gen/pages/contact.html">Contact</a>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="/e-lib-gen/pages/signin.html" class="btn btn-outline">Sign In</a>
+                <a href="/e-lib-gen/pages/signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Blog Hero -->
+    <section class="blog-hero">
+        <div class="container">
+            <h1>E-LibGen Blog</h1>
+            <p>Discover the latest insights, tips, and news about digital libraries, AI content generation, and the future of knowledge sharing.</p>
+            
+            <div class="blog-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search blog articles...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Layout -->
+    <div class="container blog-layout">
+        <!-- Main Content -->
+        <div class="blog-content">
+            <!-- Featured Post -->
+            <div class="featured-post">
+                <div class="featured-image">
+                    <i class="fas fa-image"></i>
+                </div>
+                <div class="featured-content">
+                    <span class="post-category">AI Technology</span>
+                    <h2><a href="#">The Future of AI-Generated Content in Education</a></h2>
+                    <p class="post-excerpt">Explore how artificial intelligence is transforming educational content creation and what it means for the future of learning and knowledge sharing.</p>
+                    <div class="post-meta">
+                        <div class="post-author">
+                            <div class="author-avatar">SM</div>
+                            <span>Sarah Miller</span>
+                        </div>
+                        <div class="post-date">
+                            <i class="far fa-calendar"></i>
+                            <span>October 15, 2023</span>
+                        </div>
+                        <div class="post-read-time">
+                            <i class="far fa-clock"></i>
+                            <span>8 min read</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Posts -->
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-fire"></i> Recent Articles</h2>
+                <a href="#" class="view-all">View All</a>
+            </div>
+
+            <div class="posts-grid">
+                <!-- Post 1 -->
+                <div class="post-card">
+                    <div class="post-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="post-body">
+                        <span class="post-category">Tutorial</span>
+                        <h3><a href="#">How to Create Professional PDFs with AI Assistant</a></h3>
+                        <p class="post-excerpt-sm">Step-by-step guide to using our AI PDF generator to create professional documents for academic and business purposes.</p>
+                        <div class="post-footer">
+                            <div class="post-date">
+                                <i class="far fa-calendar"></i>
+                                <span>Oct 12, 2023</span>
+                            </div>
+                            <a href="#" class="read-more">
+                                <span>Read More</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 2 -->
+                <div class="post-card">
+                    <div class="post-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="post-body">
+                        <span class="post-category">Research</span>
+                        <h3><a href="#">The Impact of Digital Libraries on Remote Learning</a></h3>
+                        <p class="post-excerpt-sm">Exploring how digital libraries have transformed education accessibility and remote learning capabilities worldwide.</p>
+                        <div class="post-footer">
+                            <div class="post-date">
+                                <i class="far fa-calendar"></i>
+                                <span>Oct 8, 2023</span>
+                            </div>
+                            <a href="#" class="read-more">
+                                <span>Read More</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 3 -->
+                <div class="post-card">
+                    <div class="post-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="post-body">
+                        <span class="post-category">Technology</span>
+                        <h3><a href="#">Comparing AI Writing Tools: Which One Is Right for You?</a></h3>
+                        <p class="post-excerpt-sm">A comprehensive comparison of the top AI writing assistants available today and their unique features for different use cases.</p>
+                        <div class="post-footer">
+                            <div class="post-date">
+                                <i class="far fa-calendar"></i>
+                                <span>Oct 5, 2023</span>
+                            </div>
+                            <a href="#" class="read-more">
+                                <span>Read More</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 4 -->
+                <div class="post-card">
+                    <div class="post-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="post-body">
+                        <span class="post-category">Product News</span>
+                        <h3><a href="#">New Features: Collaborative Editing and Real-Time Collaboration</a></h3>
+                        <p class="post-excerpt-sm">Introducing our latest features that allow teams to collaborate on documents in real-time with AI-assisted editing tools.</p>
+                        <div class="post-footer">
+                            <div class="post-date">
+                                <i class="far fa-calendar"></i>
+                                <span>Oct 2, 2023</span>
+                            </div>
+                            <a href="#" class="read-more">
+                                <span>Read More</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter">
+                <h2>Subscribe to Our Newsletter</h2>
+                <p>Stay updated with the latest articles, product updates, and industry insights delivered directly to your inbox.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email address">
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+            </div>
+
+            <!-- More Posts -->
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-book-open"></i> More Articles</h2>
+            </div>
+
+            <div class="posts-grid">
+                <!-- Post 5 -->
+                <div class="post-card">
+                    <div class="post-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="post-body">
+                        <span class="post-category">Case Study</span>
+                        <h3><a href="#">How University X Improved Research Efficiency with Our Platform</a></h3>
+                        <p class="post-excerpt-sm">Case study showing how a leading university increased research productivity by 40% using our AI-powered tools.</p>
+                        <div class="post-footer">
+                            <div class="post-date">
+                                <i class="far fa-calendar"></i>
+                                <span>Sep 28, 2023</span>
+                            </div>
+                            <a href="#" class="read-more">
+                                <span>Read More</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Post 6 -->
+                <div class="post-card">
+                    <div class="post-image">
+                        <i class="fas fa-image"></i>
+                    </div>
+                    <div class="post-body">
+                        <span class="post-category">Tips & Tricks</span>
+                        <h3><a href="#">10 Productivity Hacks for Researchers and Academics</a></h3>
+                        <p class="post-excerpt-sm">Practical tips to help researchers and academics work more efficiently with digital tools and AI assistants.</p>
+                        <div class="post-footer">
+                            <div class="post-date">
+                                <i class="far fa-calendar"></i>
+                                <span>Sep 24, 2023</span>
+                            </div>
+                            <a href="#" class="read-more">
+                                <span>Read More</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <div class="pagination-item control">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="pagination-item page active">1</div>
+                <div class="pagination-item page">2</div>
+                <div class="pagination-item page">3</div>
+                <div class="pagination-item page">4</div>
+                <div class="pagination-item control">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="blog-sidebar">
+            <!-- About Widget -->
+            <div class="sidebar-widget about-widget">
+                <h3 class="widget-title"><i class="fas fa-info-circle"></i> About Blog</h3>
+                <p>The E-LibGen Blog shares insights, tutorials, and news about digital libraries, AI content generation, and the future of knowledge sharing.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- Categories Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title"><i class="fas fa-folder"></i> Categories</h3>
+                <ul class="categories-list">
+                    <li class="category-item">
+                        <a href="#" class="category-name">AI Technology</a>
+                        <span class="category-count">18</span>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-name">Tutorials</a>
+                        <span class="category-count">24</span>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-name">Research</a>
+                        <span class="category-count">16</span>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-name">Product News</a>
+                        <span class="category-count">12</span>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-name">Case Studies</a>
+                        <span class="category-count">9</span>
+                    </li>
+                    <li class="category-item">
+                        <a href="#" class="category-name">Tips & Tricks</a>
+                        <span class="category-count">15</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Popular Posts Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title"><i class="fas fa-star"></i> Popular Posts</h3>
+                <ul class="popular-posts">
+                    <li class="popular-post">
+                        <div class="popular-post-image">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="popular-post-content">
+                            <h4><a href="#">How to Write Research Papers 50% Faster with AI</a></h4>
+                            <div class="popular-post-meta">Sep 20, 2023</div>
+                        </div>
+                    </li>
+                    <li class="popular-post">
+                        <div class="popular-post-image">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="popular-post-content">
+                            <h4><a href="#">The Complete Guide to Digital Library Management</a></h4>
+                            <div class="popular-post-meta">Sep 15, 2023</div>
+                        </div>
+                    </li>
+                    <li class="popular-post">
+                        <div class="popular-post-image">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="popular-post-content">
+                            <h4><a href="#">5 AI Tools Every Researcher Should Know About</a></h4>
+                            <div class="popular-post-meta">Sep 10, 2023</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tags Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title"><i class="fas fa-tags"></i> Popular Tags</h3>
+                <div class="tags-cloud">
+                    <a href="#" class="tag">AI</a>
+                    <a href="#" class="tag">Research</a>
+                    <a href="#" class="tag">Education</a>
+                    <a href="#" class="tag">PDF</a>
+                    <a href="#" class="tag">Digital Library</a>
+                    <a href="#" class="tag">Productivity</a>
+                    <a href="#" class="tag">Technology</a>
+                    <a href="#" class="tag">Tutorial</a>
+                    <a href="#" class="tag">Writing</a>
+                    <a href="#" class="tag">Innovation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>E-LibGen</h3>
+                    <p>The ultimate full-stack e-library with AI PDF generation capabilities.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/">Home</a></li>
+                        <li><a href="/e-lib-gen/pages/library.html">Library</a></li>
+                        <li><a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a></li>
+                        <li><a href="/e-lib-gen/pages/publishers.html">Publishers</a></li>
+                        <li><a href="/e-lib-gen/pages/about.html">About Us</a></li>
+                        <li><a href="/e-lib-gen/pages/contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/help.html">Help Center</a></li>
+                        <li><a href="/e-lib-gen/pages/api.html">API Documentation</a></li>
+                        <li><a href="/e-lib-gen/pages/community.html">Community Forum</a></li>
+                        <li><a href="/e-lib-gen/pages/blog.html">Blog</a></li>
+                        <li><a href="/e-lib-gen/pages/tutorials.html">Tutorials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/privacy.html">Privacy Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/terms.html">Terms of Service</a></li>
+                        <li><a href="/e-lib-gen/pages/copyright.html">Copyright</a></li>
+                        <li><a href="/e-lib-gen/pages/cookies.html">Cookies Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/gdpr.html">GDPR Compliance</a></li>
+                        <li><a href="/e-lib-gen/pages/dmca.html">DMCA Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 E-LibGen. Built with Next.js, TypeScript, and Tailwind CSS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Search functionality
+            const searchInput = document.querySelector('.blog-search input');
+            
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    const query = this.value.trim();
+                    if (query) {
+                        alert(`Searching for: "${query}"`);
+                        this.value = '';
+                    }
+                }
+            });
+            
+            // Newsletter form submission
+            const newsletterForm = document.querySelector('.newsletter-form');
+            
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input').value;
+                
+                if (email) {
+                    alert(`Thank you for subscribing with: ${email}`);
+                    this.reset();
+                }
+            });
+            
+            // Category filtering
+            const categoryItems = document.querySelectorAll('.category-item');
+            
+            categoryItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const categoryName = this.querySelector('.category-name').textContent;
+                    alert(`Filtering by category: ${categoryName}`);
+                });
+            });
+            
+            // Tag filtering
+            const tags = document.querySelectorAll('.tag');
+            
+            tags.forEach(tag => {
+                tag.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const tagName = this.textContent;
+                    alert(`Filtering by tag: ${tagName}`);
+                });
+            });
+            
+            // Pagination functionality
+            const paginationItems = document.querySelectorAll('.pagination-item.page');
+            
+            paginationItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    paginationItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    alert(`Loading page ${this.textContent}`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI PDF Generator - E-Library & AI PDF Generator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-outline {
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        /* PDF Generator Hero */
+        .pdf-hero {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            text-align: center;
+        }
+        
+        .pdf-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .pdf-hero p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        /* Main Content */
+        .pdf-generator {
+            padding: 40px 0;
+        }
+        
+        .generator-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .generator-form {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-title i {
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-hint {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        
+        .form-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .option-group {
+            margin-bottom: 15px;
+        }
+        
+        .option-group h4 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+        
+        .option-select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            background: white;
+        }
+        
+        .generate-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .generate-btn:hover {
+            background: var(--primary-dark);
+        }
+        
+        .generator-preview {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .preview-placeholder {
+            flex: 1;
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 30px;
+            text-align: center;
+            color: var(--gray);
+        }
+        
+        .preview-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #cbd5e1;
+        }
+        
+        .preview-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .preview-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .btn-download {
+            background: var(--accent);
+            color: white;
+            border: none;
+        }
+        
+        .btn-download:hover {
+            background: #0d9669;
+        }
+        
+        .btn-copy {
+            background: transparent;
+            border: 1px solid var(--light-gray);
+            color: var(--gray);
+        }
+        
+        .btn-copy:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        /* History Section */
+        .history-section {
+            padding: 40px 0;
+            background: #f1f5f9;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: var(--primary);
+        }
+        
+        .view-all {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .history-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .history-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .history-content {
+            padding: 20px;
+        }
+        
+        .history-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .history-prompt {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .history-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .history-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .history-btn {
+            flex: 1;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            padding: 0 20px;
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 25px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: var(--light-gray);
+            z-index: -1;
+        }
+        
+        .step h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        .step p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .generator-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .history-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .step:not(:last-child)::after {
+                display: none;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .preview-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="/e-lib-gen/" class="logo">
+                <i class="fas fa-book-open"></i>
+                E-LibGen
+            </a>
+            
+            <nav class="nav-links">
+                <a href="/e-lib-gen/">Home</a>
+                <a href="/e-lib-gen/pages/library.html">Library</a>
+                <a href="/e-lib-gen/pages/generate-pdf.html" class="active">Generate PDF</a>
+                <a href="/e-lib-gen/pages/publishers.html">Publishers</a>
+                <a href="/e-lib-gen/pages/about.html">About</a>
+                <a href="/e-lib-gen/pages/contact.html">Contact</a>
+            </nav>
+            
+            <div class="auth-buttons">
+                <a href="/e-lib-gen/pages/signin.html" class="btn btn-outline">Sign In</a>
+                <a href="/e-lib-gen/pages/signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- PDF Generator Hero -->
+    <section class="pdf-hero">
+        <div class="container">
+            <h1>AI-Powered PDF Generator</h1>
+            <p>Create professional PDF documents from simple prompts using our advanced AI technology. Perfect for reports, guides, research papers, and more.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="pdf-generator">
+        <div class="container">
+            <div class="generator-container">
+                <div class="generator-form">
+                    <h2 class="form-title">
+                        <i class="fas fa-robot"></i>
+                        Generate New PDF
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="pdf-title">PDF Title</label>
+                        <input type="text" id="pdf-title" class="form-control" placeholder="Enter a title for your document">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pdf-prompt">Your Prompt</label>
+                        <textarea id="pdf-prompt" class="form-control" placeholder="Describe what you want to generate. Be as specific as possible for better results."></textarea>
+                        <div class="form-hint">Example: "Create a comprehensive guide to machine learning algorithms with examples"</div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <div class="option-group">
+                            <h4>Document Type</h4>
+                            <select class="option-select">
+                                <option>Research Paper</option>
+                                <option>Guide / Tutorial</option>
+                                <option>Report</option>
+                                <option>Ebook Chapter</option>
+                                <option>Article</option>
+                            </select>
+                        </div>
+                        
+                        <div class="option-group">
+                            <h4>Length</h4>
+                            <select class="option-select">
+                                <option>Short (1-2 pages)</option>
+                                <option>Medium (3-5 pages)</option>
+                                <option>Long (6-10 pages)</option>
+                                <option>Extended (10+ pages)</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <h4>Style</h4>
+                        <select class="option-select">
+                            <option>Formal / Academic</option>
+                            <option>Professional</option>
+                            <option>Informal</option>
+                            <option>Technical</option>
+                            <option>Simple</option>
+                        </select>
+                    </div>
+                    
+                    <button class="generate-btn">
+                        <i class="fas fa-magic"></i>
+                        Generate PDF
+                    </button>
+                </div>
+                
+                <div class="generator-preview">
+                    <h2 class="form-title">
+                        <i class="fas fa-file-pdf"></i>
+                        PDF Preview
+                    </h2>
+                    
+                    <div class="preview-placeholder">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>Your PDF will appear here</h3>
+                        <p>Enter a prompt and click "Generate PDF" to create your document</p>
+                    </div>
+                    
+                    <div class="preview-actions">
+                        <a href="#" class="preview-btn btn-download">
+                            <i class="fas fa-download"></i>
+                            Download PDF
+                        </a>
+                        <a href="#" class="preview-btn btn-copy">
+                            <i class="fas fa-link"></i>
+                            Copy Link
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-history"></i>
+                    Recent Generations
+                </h2>
+                <a href="#" class="view-all">View All History</a>
+            </div>
+            
+            <div class="history-grid">
+                <!-- History Item 1 -->
+                <div class="history-card">
+                    <div class="history-content">
+                        <h3 class="history-title">Introduction to Machine Learning</h3>
+                        <p class="history-prompt">Create a beginner's guide to machine learning concepts and algorithms</p>
+                        <div class="history-meta">
+                            <span>Oct 15, 2023</span>
+                            <span>5 pages</span>
+                        </div>
+                        <div class="history-actions">
+                            <a href="#" class="history-btn btn-download">Download</a>
+                            <a href="#" class="history-btn btn-copy">Copy</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- History Item 2 -->
+                <div class="history-card">
+                    <div class="history-content">
+                        <h3 class="history-title">Web Development Best Practices 2023</h3>
+                        <p class="history-prompt">Generate a report on modern web development practices and trends</p>
+                        <div class="history-meta">
+                            <span>Oct 14, 2023</span>
+                            <span>8 pages</span>
+                        </div>
+                        <div class="history-actions">
+                            <a href="#" class="history-btn btn-download">Download</a>
+                            <a href="#" class="history-btn btn-copy">Copy</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- History Item 3 -->
+                <div class="history-card">
+                    <div class="history-content">
+                        <h3 class="history-title">Data Visualization Techniques</h3>
+                        <p class="history-prompt">Create a guide to effective data visualization methods with examples</p>
+                        <div class="history-meta">
+                            <span>Oct 13, 2023</span>
+                            <span>6 pages</span>
+                        </div>
+                        <div class="history-actions">
+                            <a href="#" class="history-btn btn-download">Download</a>
+                            <a href="#" class="history-btn btn-copy">Copy</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-cogs"></i>
+                    How It Works
+                </h2>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Enter Your Prompt</h3>
+                    <p>Describe what you want to generate. Be specific for better results.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>AI Processing</h3>
+                    <p>Our AI analyzes your prompt and generates relevant content.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>PDF Generation</h3>
+                    <p>The system formats the content into a professional PDF document.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Download & Share</h3>
+                    <p>Download your PDF or share it with others instantly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>E-LibGen</h3>
+                    <p>The ultimate full-stack e-library with AI PDF generation capabilities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/">Home</a></li>
+                        <li><a href="/e-lib-gen/pages/library.html">Library</a></li>
+                        <li><a href="/e-lib-gen/pages/generate-pdf.html">Generate PDF</a></li>
+                        <li><a href="/e-lib-gen/pages/publishers.html">Publishers</a></li>
+                        <li><a href="/e-lib-gen/pages/about.html">About Us</a></li>
+                        <li><a href="/e-lib-gen/pages/contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/help.html">Help Center</a></li>
+                        <li><a href="/e-lib-gen/pages/api.html">API Documentation</a></li>
+                        <li><a href="/e-lib-gen/pages/community.html">Community Forum</a></li>
+                        <li><a href="/e-lib-gen/pages/blog.html">Blog</a></li>
+                        <li><a href="/e-lib-gen/pages/tutorials.html">Tutorials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="/e-lib-gen/pages/privacy.html">Privacy Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/terms.html">Terms of Service</a></li>
+                        <li><a href="/e-lib-gen/pages/copyright.html">Copyright</a></li>
+                        <li><a href="/e-lib-gen/pages/cookies.html">Cookies Policy</a></li>
+                        <li><a href="/e-lib-gen/pages/gdpr.html">GDPR Compliance</a></li>
+                        <li><a href="/e-lib-gen/pages/dmca.html">DMCA Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 E-LibGen. Built with Next.js, TypeScript, and Tailwind CSS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const generateBtn = document.querySelector('.generate-btn');
+            const previewPlaceholder = document.querySelector('.preview-placeholder');
+            const previewActions = document.querySelector('.preview-actions');
+            
+            // Simulate PDF generation
+            generateBtn.addEventListener('click', function() {
+                const pdfTitle = document.getElementById('pdf-title').value;
+                const pdfPrompt = document.getElementById('pdf-prompt').value;
+                
+                if (!pdfPrompt) {
+                    alert('Please enter a prompt to generate a PDF');
+                    return;
+                }
+                
+                // Show loading state
+                generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+                generateBtn.disabled = true;
+                
+                // Simulate API call delay
+                setTimeout(function() {
+                    // Update preview
+                    previewPlaceholder.innerHTML = `
+                        <i class="fas fa-file-pdf" style="color: #e53e3e;"></i>
+                        <h3>${pdfTitle || 'Generated Document'}</h3>
+                        <p>Your PDF has been successfully generated!</p>
+                    `;
+                    
+                    // Show actions
+                    previewActions.style.display = 'flex';
+                    
+                    // Reset button
+                    generateBtn.innerHTML = '<i class="fas fa-magic"></i> Generate PDF';
+                    generateBtn.disabled = false;
+                    
+                    // Add to history (in a real app, this would be added to the top of the history list)
+                    alert('PDF generated successfully!');
+                }, 2000);
+            });
+            
+            // Download button action
+            document.querySelector('.btn-download').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('PDF download would start here.');
+            });
+            
+            // Copy button action
+            document.querySelector('.btn-copy').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('PDF link copied to clipboard.');
+            });
+            
+            // History item actions
+            const historyItems = document.querySelectorAll('.history-card');
+            historyItems.forEach(item => {
+                const downloadBtn = item.querySelector('.history-btn.btn-download');
+                const copyBtn = item.querySelector('.history-btn.btn-copy');
+                
+                downloadBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const title = item.querySelector('.history-title').textContent;
+                    alert(`Downloading: ${title}`);
+                });
+                
+                copyBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('PDF link copied to clipboard.');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
